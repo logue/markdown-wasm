@@ -3,15 +3,15 @@ import hljs from 'highlight.js';
 import { ParseFlags, parse, ready } from '@/index';
 
 const inputEl = document.getElementById(
-  'markdown-input',
+  'markdown-input'
 ) as HTMLTextAreaElement | null;
 const outputEl = document.getElementById(
-  'html-output',
+  'html-output'
 ) as HTMLDivElement | null;
 
 if (!inputEl || !outputEl) {
   throw new Error(
-    'Demo elements not found: expected #markdown-input and #html-output',
+    'Demo elements not found: expected #markdown-input and #html-output'
   );
 }
 
@@ -30,7 +30,7 @@ let hljsTimer: number | undefined;
 function update() {
   const source = textarea.value;
   const html = parse(source, {
-    parseFlags: ParseFlags.DEFAULT | ParseFlags.NO_HTML,
+    parseFlags: ParseFlags.DEFAULT | ParseFlags.NO_HTML
   });
   preview.innerHTML = html?.toString() ?? '';
   updateCodeHighlighting();
@@ -43,11 +43,9 @@ function updateCodeHighlighting() {
 
   hljsTimer = window.setTimeout(updateCodeHighlighting, 500);
 
-  document
-    .querySelectorAll('pre code[class^="language-"]')
-    .forEach((element) => {
-      hljs.highlightElement(element as HTMLElement);
-    });
+  document.querySelectorAll('pre code[class^="language-"]').forEach(element => {
+    hljs.highlightElement(element as HTMLElement);
+  });
 }
 
 textarea.addEventListener('input', update);

@@ -6,14 +6,14 @@ import { parse, ready } from '../src/index.ts';
 await ready();
 
 const source = readFileSync(
-  fileURLToPath(new URL('./example.md', import.meta.url)),
+  fileURLToPath(new URL('./example.md', import.meta.url))
 );
 const outbuf = parse(source, {
   bytes: true,
   onCodeBlock(lang, body) {
     console.log(`onCodeBlock (${lang}): ${body}`);
     return html_escape(body.toString().toUpperCase());
-  },
+  }
 });
 const outfile = fileURLToPath(new URL('./example.html', import.meta.url));
 console.log('write', outfile);
@@ -24,14 +24,14 @@ console.log(readFileSync(outfile, 'utf8'));
 // mini benchmark
 if (process.argv.includes('-bench')) {
   benchmark('bytes', {
-    bytes: true,
+    bytes: true
   });
   benchmark('bytes + onCodeBlock', {
     bytes: true,
     onCodeBlock(...arr) {
       console.log(arr);
       return 0; // causes the body to be HTML-escaped & included as is
-    },
+    }
   });
 }
 
@@ -49,20 +49,20 @@ function benchmark(name, options) {
   const timeSpent = Date.now() - timeStart;
   console.log(
     `benchmark end ${name} -- avg parse time: ` +
-      `${((timeSpent / ntotal) * 1000).toFixed(1)}us`,
+      `${((timeSpent / ntotal) * 1000).toFixed(1)}us`
   );
 }
 
 function html_escape(str) {
   return str.replace(
     /[&<>'"]/g,
-    (tag) =>
+    tag =>
       ({
         '&': '&amp;',
         '<': '&lt;',
         '>': '&gt;',
         "'": '&#39;',
-        '"': '&quot;',
-      })[tag],
+        '"': '&quot;'
+      })[tag]
   );
 }

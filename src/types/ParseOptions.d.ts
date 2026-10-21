@@ -4,7 +4,7 @@ import type { ParseFlags } from './ParseFlags';
 /** Options for the parse function */
 export type ParseOptions = {
   /** Customize parsing. Defaults to ParseFlags.DEFAULT */
-  parseFlags?: ParseFlags | number;
+  parseFlags?: ParseFlags;
 
   /** Enable Debug log. default is false */
   debug?: boolean;

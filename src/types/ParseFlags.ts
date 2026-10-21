@@ -53,7 +53,7 @@ export const ParseFlags: Record<string, number> = {
    */
   DIALECT_COMMONMARK: 0,
   /** Github Style */
-  DIALECT_GITHUB: 0x0008 | 0x0004 | 0x400 | 0x0100 | 0x0200 | 0x0800, // PERMISSIVE_AUTO_LINKS | TABLES | STRIKETHROUGH | TASK_LISTS
+  DIALECT_GITHUB: 0x0008 | 0x0004 | 0x400 | 0x0100 | 0x0200 | 0x0800 // PERMISSIVE_AUTO_LINKS | TABLES | STRIKETHROUGH | TASK_LISTS
 };
 
 /** ParseFlag type */

@@ -1,7 +1,7 @@
-import { assert, beforeAll, describe, expect, it } from '@rstest/core';
+import { assert, beforeAll, describe, expect, it } from 'rstack/test';
 
-import { generateTableOfContents, templates } from '../cli';
-import { ready } from '../index';
+import { generateTableOfContents, templates } from '@/cli';
+import { ready } from '@/index';
 
 // Initialize WASM module
 beforeAll(async () => {
@@ -97,7 +97,7 @@ describe('templates', () => {
   it('default template should include DOCTYPE', () => {
     const html = '<p>Test</p>';
     const result = templates.default(html, {
-      title: 'Test',
+      title: 'Test'
     });
 
     expect(result).toContain('<!DOCTYPE html>');
@@ -124,7 +124,7 @@ describe('templates', () => {
     const toc = '<strong>TOC</strong><ul><li>Item</li></ul>';
     const result = templates.default(html, {
       title: 'Test',
-      toc,
+      toc
     });
 
     expect(result).toContain(toc);
@@ -133,7 +133,7 @@ describe('templates', () => {
   it('default template should not include TOC when not provided', () => {
     const html = '<p>Content</p>';
     const result = templates.default(html, {
-      title: 'Test',
+      title: 'Test'
     });
 
     expect(result).not.toContain('nav class="toc"');

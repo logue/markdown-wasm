@@ -1,30 +1,26 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@logue/markdown-wasm",
+  "version": "1.7.1",
   "private": true,
-  "version": "1.7.0",
   "description": "Markdown parser and html generator implemented in WebAssembly",
   "keywords": [],
+  "homepage": "https://github.com/logue/markdown-wasm",
+  "bugs": {
+    "url": "https://github.com/logue/rstack-library-starter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/logue/markdown-wasm.git"
+  },
   "license": "MIT",
-  "type": "module",
   "author": {
     "name": "Logue",
     "email": "logue@hotmail.co.jp",
     "url": "https://logue.dev/"
   },
-  "homepage": "https://github.com/logue/markdown-wasm",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/logue/markdown-wasm.git"
-  },
-  "bugs": {
-    "url": "https://github.com/logue/rstack-library-starter/issues"
-  },
-  "files": [
-    "dist/**/*",
-    "README.md",
-    "LICENSE"
-  ],
+  "sideEffects": false,
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -32,59 +28,62 @@
       "default": "./dist/index.es.js"
     },
     "./umd": {
-      "default": "./dist/index.umd.js",
-      "import": "./dist/index.umd.js"
+      "import": "./dist/index.umd.js",
+      "default": "./dist/index.umd.js"
     },
     "./markdown.wasm": {
-      "default": "./dist/markdown.wasm",
-      "import": "./dist/markdown.wasm"
+      "import": "./dist/markdown.wasm",
+      "default": "./dist/markdown.wasm"
     },
     "./mf-manifest.json": "./dist/mf-manifest.json",
     "./package.json": "./package.json"
   },
-  "packageManager": "pnpm@11.24.0",
-  "sideEffects": false,
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "dev": "rslib --watch",
-    "dev:demo": "rsbuild --open",
+    "dev": "rs lib --watch",
+    "dev:demo": "rs dev --open",
     "lint": "run-s 'lint:*' --",
-    "lint:rslint": "rslint .",
-    "lint:biome": "biome check --write",
-    "inspect": "rslib inspect",
-    "inspect:demo": "rsbuild inspect",
-    "build": "rslib build && mkdir -p dist dist/generated && cp -f src/generated/markdown.wasm dist/markdown.wasm && cp -f src/generated/markdown.wasm dist/generated/markdown.wasm",
+    "lint:rslint": "rs lint . --fix",
+    "lint:prettier": "rs fmt .",
+    "build": "run-s 'build:*' --",
     "build:emcc": "cd native && mkdir -p build && cd build && emcmake cmake .. && emmake make",
-    "build:demo": "rsbuild build",
-    "preview": "rsbuild preview",
-    "test": "rstest",
-    "test:watch": "rstest --watch",
+    "build:copy": "mkdir -p dist dist/generated && cp -f src/generated/markdown.wasm dist/markdown.wasm && cp -f src/generated/markdown.wasm dist/generated/markdown.wasm",
+    "build:lib": "rs lib",
+    "build:demo": "rs build",
+    "preview": "rs preview",
+    "test": "rs test",
+    "test:watch": "rs test --watch",
     "clean": "rimraf demo dist docs",
-    "clean:hard": "rimraf demo dist docs node_modules/.tmp node_modules/.cache",
-    "version": "auto-changelog -p && git add CHANGELOG.md"
+    "clean:hard": "rimraf demo dist docs native node_modules/.tmp node_modules/.cache",
+    "version": "auto-changelog -p && git add CHANGELOG.md",
+    "skills:update": "npx skills update",
+    "prepare": "rs hooks && (npx --no-install skills --version >/dev/null 2>&1 && npx skills experimental_install --yes || echo '\\033[1;33m⚠️  [Warning] skills command not found. Skipped auto-installation of agent skills.\\033[0m')"
   },
   "dependencies": {
     "commander": "^15.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.11",
-    "@logue/biome-plugins": "^0.0.3",
-    "@microsoft/api-extractor": "^7.59.0",
-    "@module-federation/rsbuild-plugin": "^2.9.0",
-    "@rsbuild/core": "^2.2.1",
-    "@rsbuild/plugin-type-check": "^1.6.0",
-    "@rslib/core": "^0.23.2",
-    "@rslint/core": "^0.8.2",
-    "@rstest/adapter-rslib": "^0.11.10",
-    "@rstest/core": "^0.11.10",
+    "@eslint/markdown": "^8.0.3",
+    "@rsbuild/plugin-type-check": "^1.6.1",
+    "@rsdoctor/rspack-plugin": "^1.6.5",
     "@tsconfig/node-lts": "^24.0.1",
-    "@types/emscripten": "^1.41.5",
-    "@types/node": "^26.4.0",
+    "@types/emscripten": "^1.41.6",
+    "@types/node": "^26.6.5",
     "commonmark-spec": "^0.31.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-yml": "^3.9.0",
+    "happy-dom": "^21.0.4",
     "highlight.js": "^11.12.0",
     "npm-run-all2": "^9.0.3",
     "rimraf": "^6.1.3",
+    "rstack": "^0.8.5",
     "typescript": "^7.0.2"
   },
+  "packageManager": "pnpm@12.14.0",
   "preferUnplugged": [
     "markdown-wasm"
   ]

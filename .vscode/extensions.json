@@ -1,7 +1,4 @@
 {
-  "recommendations": [
-    "biomejs.biome",
-    "rstack.rslint",
-    "rstack.rstest"
-  ]
+  "recommendations": ["rstack.rstack", "esbenp.prettier-vscode"],
+  "unwantedRecommendations": ["rstack.rslint", "rstack.rstest"]
 }

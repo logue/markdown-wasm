@@ -28,5 +28,6 @@
   },
   // Enable the experimental TypeScript Go (tsgo) feature for faster TypeScript compilation.
   "js/ts.experimental.useTsgo": true,
-  "notebook.defaultFormatter": "biomejs.biome"
+  "notebook.defaultFormatter": "biomejs.biome",
+  "cmake.sourceDirectory": "/Users/logue/Developer/Library/markdown-wasm/native"
 }

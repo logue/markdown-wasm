@@ -51,12 +51,7 @@ if (!filename) {
 }
 
 // Add CSV header
-const csvHeader = csv([
-  'library',
-  'file',
-  'ops/sec',
-  'filesize',
-]);
+const csvHeader = csv(['library', 'file', 'ops/sec', 'filesize']);
 console.log(csvHeader);
 csvOutput.push(csvHeader);
 
@@ -85,7 +80,7 @@ await writeBenchmarkResults();
  * toCSV
  */
 function csv(values: string[]): string {
-  return values.map((s) => String(s).replace(/,/g, '\\,')).join(',');
+  return values.map(s => String(s).replace(/,/g, '\\,')).join(',');
 }
 
 /**
@@ -110,11 +105,11 @@ async function benchmarkFile(benchfile: string) {
         b.name,
         benchfile,
         b.hz,
-        contentsBuffer.length.toString(),
+        contentsBuffer.length.toString()
       ]);
       console.log(csvLine);
       csvOutput.push(csvLine);
-    },
+    }
   })
     .add('commonmark', () => renderer.render(commonmarkParser.parse(contents)))
     .add('showdown', () => showdown.makeHtml(contents))
@@ -124,13 +119,13 @@ async function benchmarkFile(benchfile: string) {
     .add('micromark', () => micromark(contents))
     .add('markdown-wasm', () =>
       parse(contentsBuffer, {
-        parseFlags: ParseFlags.DIALECT_COMMONMARK,
-      }),
+        parseFlags: ParseFlags.DIALECT_COMMONMARK
+      })
     )
     // .add('markdown-wasm/string', () => _parse(contents))
     // .add('markdown-wasm/bytes', () => _parse(contentsBuffer, { bytes: true })
     .run({
-      async: true,
+      async: true
     });
 
   return bench;
@@ -146,7 +141,7 @@ async function writeBenchmarkResults() {
 
     // Ensure results directory exists
     await mkdir(resultsDir, {
-      recursive: true,
+      recursive: true
     });
 
     // Write CSV content to file

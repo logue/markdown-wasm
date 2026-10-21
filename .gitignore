@@ -1,21 +1,39 @@
+# AI Agent local directories (DO NOT COMMIT)
+.agent/
+.agents/
+.claude/
+.cursor/
+.windsurf/
+
 # Dependencies
 node_modules/
-.claude/
 
 # Build / Cache
-.rsbuild/
-.rslib/
+.cache/
+.cargo/config.toml
+.data/
 .mf/
+.nitro/
+.nuxt/
+.output/
+.pnpm/crates/
+.rstack/
+!.rstack/hooks/
+
+# Test Report
 coverage/
+e2e/
+playwright-report/
+reports/
+test-results/
+
+# Production / Build output
+target/
 dist/
 docs/
 demo/
-
-native/build
-example/example.html
-
-# Database
-data/
+storybook-static/
+native/
 
 # Environment
 .env
@@ -24,17 +42,20 @@ data/
 
 # Lockfiles
 *.lock
+!Cargo.lock
 # pnpm-lock.yaml # as you need to commit this file for reproducible builds
 # pnpm-workspace.yaml # as you need to commit this file for reproducible builds
 
 # IDE
-.vscode/*
+.vscode/
 !.vscode/extensions.json
+!.vscode/mcp.json
 !.vscode/settings.json
-.idea/
 
 # Local
+/local
 .DS_Store
-Thumbs.db
 *.local
 *.log*
+*.seed
+Thumbs.db

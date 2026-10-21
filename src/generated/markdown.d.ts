@@ -7,7 +7,7 @@ export interface ModuleOptions {
 }
 
 export default function Module(
-  moduleArg?: ModuleOptions,
+  moduleArg?: ModuleOptions
 ): Promise<MarkdownModule>;
 
 export interface MarkdownModule extends EmscriptenModule {
@@ -27,7 +27,7 @@ export interface MarkdownModule extends EmscriptenModule {
     parser_flags: number,
     outflags: number,
     outptr: number,
-    onCodeBlock: number,
+    onCodeBlock: number
   ): number;
 
   // wlib.c

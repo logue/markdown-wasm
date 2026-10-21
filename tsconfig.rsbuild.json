@@ -1,28 +1,11 @@
 {
   "extends": "./tsconfig.rslib.json",
-  "include": [
-    "env.d.ts",
-    "src/**/*",
-    "src-demo/**/*"
-  ],
-  "exclude": [
-    "src/**/__tests__/*"
-  ],
+  "include": ["env.d.ts", "src/**/*", "src-demo/**/*"],
+  "exclude": ["**/node_modules", "**/.*/", "src/**/__tests__/*"],
   "compilerOptions": {
-    "rootDir": "./",
+    "lib": ["DOM"],
     "outDir": "demo",
-    "paths": {
-      "@/*": [
-        "./src/*"
-      ]
-    },
-    "types": [
-      "@rsbuild/core/types",
-      "node"
-    ],
-    "lib": [
-      "DOM"
-    ],
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.rsbuild.tsbuildinfo"
+    "rootDir": "./",
+    "tsBuildInfoFile": "./.rstack/tsconfig.rsbuild.tsbuildinfo"
   }
 }

@@ -3,7 +3,9 @@ import { fileURLToPath, URL } from 'node:url';
 
 import spec from 'commonmark-spec';
 
-import { parse, ready } from '../src/index.ts';
+// rslint-disable-next-line import/no-relative-parent-imports
+import { parse, ready } from '../src/index';
+
 import { exit } from './testutil.js';
 
 await ready();
@@ -38,7 +40,7 @@ html = `
 writeFileSync(
   fileURLToPath(new URL('./spec.html', import.meta.url)),
   html,
-  'utf8',
+  'utf8'
 );
 
 exit();

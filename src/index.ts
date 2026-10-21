@@ -1,14 +1,16 @@
 import type { MarkdownModule } from '@/generated/markdown';
-import init from '@/generated/markdown.js';
 import type { HeapData } from '@/types/HeapData';
 import type { MarkdownOutput } from '@/types/MarkdownOutput';
-import { ParseFlags } from '@/types/ParseFlags';
 import type { ParseOptions } from '@/types/ParseOptions';
+
+import init from '@/generated/markdown.js';
+import { ParseFlags } from '@/types/ParseFlags';
 
 export { type MarkdownModule, ParseFlags };
 
 /** Markdown Wasm Module */
 let Module: MarkdownModule;
+let moduleInitialized = false;
 /** used by withOutPtr as a temporary address-sized integer */
 let tmpPtr = 0;
 
@@ -30,9 +32,7 @@ let tmpPtr = 0;
  * @returns Resolves when the wasm runtime is ready.
  */
 export const ready = async (): Promise<MarkdownModule> => {
-  const initWithOptions = init as (
-    moduleArg?: Record<string, unknown>,
-  ) => Promise<MarkdownModule>;
+  const initWithOptions = init;
 
   Module = await initWithOptions({
     locateFile: (filename: string) => {
@@ -40,8 +40,9 @@ export const ready = async (): Promise<MarkdownModule> => {
         return new URL(`./generated/${filename}`, import.meta.url).href;
       }
       return filename;
-    },
+    }
   });
+  moduleInitialized = true;
 
   Module.addOnPostRun(() => {
     tmpPtr = Module._wrealloc(0, 4);
@@ -67,7 +68,7 @@ const OutputFlags: Record<string, number> = {
   /** Allow "javascript:" URIs */
   AllowJSURI: 1 << 4,
   /** Disable anchor tag in headlines. */
-  DisableHeadlineAnchors: 1 << 5,
+  DisableHeadlineAnchors: 1 << 5
 };
 
 /**
@@ -89,11 +90,11 @@ const OutputFlags: Record<string, number> = {
  */
 export function parse(
   source: string | Uint8Array,
-  options?: Partial<ParseOptions>,
-): MarkdownOutput {
-  if (!Module) {
+  options?: Partial<ParseOptions>
+): MarkdownOutput | undefined {
+  if (!moduleInitialized) {
     throw new Error(
-      '[markdown-wasm] markdown-wasm does not initialized. Use `await ready();` before `parse()` function.',
+      '[markdown-wasm] markdown-wasm does not initialized. Use `await ready();` before `parse()` function.'
     );
   }
 
@@ -106,7 +107,7 @@ export function parse(
     disableHeadlineAnchors: false,
     debug: false,
     bytes: false,
-    ...options,
+    ...options
   };
 
   let outputFlags: number = OutputFlags.SkipUtf8Bom;
@@ -130,7 +131,7 @@ export function parse(
 
   if (options?.onCodeBlock) {
     const onCodeBlockPtr = createOnCodeBlockFunction(options.onCodeBlock);
-    outbuf = withOutPtr((outptr) =>
+    outbuf = withOutPtr(outptr =>
       withTmpBytePtr(buf, (inptr, inlen) =>
         Module._parseUTF8(
           inptr,
@@ -138,14 +139,14 @@ export function parse(
           opt.parseFlags ?? ParseFlags.DEFAULT,
           outputFlags,
           outptr,
-          onCodeBlockPtr,
-        ),
-      ),
+          onCodeBlockPtr
+        )
+      )
     );
 
     Module.removeFunction(onCodeBlockPtr);
   } else {
-    outbuf = withOutPtr((outptr) =>
+    outbuf = withOutPtr(outptr =>
       withTmpBytePtr(buf, (inptr, inlen) =>
         Module._parseUTF8(
           inptr,
@@ -153,9 +154,9 @@ export function parse(
           opt.parseFlags ?? ParseFlags.DEFAULT,
           outputFlags,
           outptr,
-          0,
-        ),
-      ),
+          0
+        )
+      )
     );
   }
 
@@ -163,7 +164,7 @@ export function parse(
   werrCheck();
 
   if (!outbuf) {
-    return null;
+    return;
   }
 
   return options?.bytes ? outbuf : new TextDecoder('utf-8').decode(outbuf);
@@ -184,7 +185,7 @@ export function parse(
  * @internal
  */
 function createOnCodeBlockFunction(
-  onCodeBlock: NonNullable<ParseOptions['onCodeBlock']>,
+  onCodeBlock: NonNullable<ParseOptions['onCodeBlock']>
 ): number {
   const fnptr = Module.addFunction(
     (
@@ -192,14 +193,14 @@ function createOnCodeBlockFunction(
       metalen: number,
       inptr: number,
       inlen: number,
-      outptr: number,
+      outptr: number
     ): number => {
       try {
         /** lang is the "language" tag, if any, provided with the code block */
         const lang: string =
           metalen > 0
             ? new TextDecoder('utf-8').decode(
-                Module.HEAPU8.subarray(metaptr, metaptr + metalen),
+                Module.HEAPU8.subarray(metaptr, metaptr + metalen)
               )
             : '';
 
@@ -229,13 +230,15 @@ function createOnCodeBlockFunction(
       } catch (error) {
         console.error(
           `[markdown-wasm] error in markdown onCodeBlock callback: ${
-            error instanceof Error ? error.stack : error
-          }`,
+            error instanceof Error
+              ? (error.stack ?? error.message)
+              : String(error)
+          }`
         );
         return -1;
       }
     },
-    'iiiiii',
+    'iiiiii'
   );
   return fnptr;
 }
@@ -286,11 +289,11 @@ function as_byte_array(something: Uint8Array | string | number[]): Uint8Array {
  * @returns View over wasm memory or null if pointer is 0.
  * @internal
  */
-function withOutPtr(fn: (outptr: number) => number): HeapData | null {
+function withOutPtr(fn: (outptr: number) => number): HeapData | undefined {
   const len = fn(tmpPtr);
   const addr = Module.HEAP32[tmpPtr >> 2];
   if (addr === 0) {
-    return null;
+    return;
   }
   const buf = Module.HEAPU8.subarray(addr, addr + len) as HeapData;
   buf.heapAddr = addr;
@@ -307,7 +310,7 @@ function withOutPtr(fn: (outptr: number) => number): HeapData | null {
  */
 function withTmpBytePtr<T>(
   buf: Uint8Array,
-  fn: (ptr: number, size: number) => T,
+  fn: (ptr: number, size: number) => T
 ): T {
   const size = buf.length;
   const ptr = mallocbuf(buf, size);

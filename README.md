@@ -26,9 +26,9 @@ pnpm add markdown-wasm
 ES module with WASM loaded separately
 
 ```js
-import { ready, parse } from "./dist/markdown.es.js";
+import { ready, parse } from './dist/markdown.es.js';
 await ready();
-console.log(parse("# hello\n*world*"));
+console.log(parse('# hello\n*world*'));
 ```
 
 Web browser
@@ -39,7 +39,7 @@ Web browser
   crossorigin="anonymous"
 ></script>
 <script>
-  const markdown = await window['markdown'].ready()
+  const markdown = await window['markdown'].ready();
   console.log(markdown.parse('# hello\n*world*'));
 </script>
 ```

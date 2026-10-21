@@ -41,7 +41,7 @@ function main() {
       <csvfile> should be a file produced by bench.js (or one with identical format)
     `
         .trim()
-        .replace(/\n\s+/g, '\n'),
+        .replace(/\n\s+/g, '\n')
     );
     process.exit(1);
   }
@@ -53,7 +53,7 @@ function main() {
   const commonGraphConfig = {
     width: 840, // ~ width of images on github
     fontSize: 16,
-    color: d3.scaleOrdinal(d3.schemeTableau10),
+    color: d3.scaleOrdinal(d3.schemeTableau10)
     // color: d3.scaleOrdinal().range(["#111", "#333", "#555", "#777", "#999"]),
   };
 
@@ -62,8 +62,8 @@ function main() {
     'avg-ops-per-sec.svg',
     createBarChart(data, 'avg_ops', {
       ...commonGraphConfig,
-      format: d3.format(',.0f'),
-    }),
+      format: d3.format(',.0f')
+    })
   );
 
   writefile(
@@ -73,7 +73,7 @@ function main() {
       ...commonGraphConfig,
       xAxisFormat: ',.0f',
       xAxisTickCount: commonGraphConfig.width / 50,
-      format: (mb) => {
+      format: mb => {
         const bytes = mb * 1024000;
         return bytes <= 1024
           ? `${bytes.toFixed(0)}B/s`
@@ -82,29 +82,29 @@ function main() {
             : bytes <= 1024000000
               ? `${(bytes / 1024000).toFixed(0)}MB/s`
               : `${(bytes / 1024000000).toFixed(0)}GB/s`;
-      },
-    }),
+      }
+    })
   );
 
-  const rangeData = data.map((d) => ({
+  const rangeData = data.map(d => ({
     name: d.name,
     min: 1000000000 / d.max_ops, // convert to nanoseconds/op
-    max: 1000000000 / d.min_ops, // convert to nanoseconds/op
+    max: 1000000000 / d.min_ops // convert to nanoseconds/op
   }));
   writefile(
     outdir,
     'minmax-parse-time.svg',
     createMinMaxBarChart(rangeData, {
       ...commonGraphConfig,
-      format: (ns) =>
+      format: ns =>
         ns <= 1000
           ? `${ns.toFixed(0)}ns`
           : ns <= 1000000
             ? `${(ns / 1000).toFixed(1)}us`
             : ns <= 1000000000
               ? `${(ns / 1000000).toFixed(1)}ms`
-              : `${(ns / 1000000000).toFixed(1)}s`,
-    }),
+              : `${(ns / 1000000000).toFixed(1)}s`
+    })
   );
 
   // const stackedData = data.slice()
@@ -126,7 +126,7 @@ function loadData(csvfile) {
   const libraries = {};
   const fileset = new Set();
 
-  d3.csvParse(csvText, (d) => {
+  d3.csvParse(csvText, d => {
     let lib = libraries[d.library];
     if (!lib) {
       lib = libraries[d.library] = {};
@@ -136,7 +136,7 @@ function loadData(csvfile) {
     fileset.add(d.file);
     lib[d.file] = {
       ops_sec,
-      filesize,
+      filesize
     };
   });
 
@@ -148,7 +148,7 @@ function loadData(csvfile) {
     const filenames = Object.keys(files);
 
     // ops/sec
-    const ops_values = filenames.map((filename) => files[filename].ops_sec);
+    const ops_values = filenames.map(filename => files[filename].ops_sec);
     ops_values.sort((a, b) => (a < b ? -1 : b < a ? 1 : 0));
     const avg_ops = vmath_avg(ops_values);
     const min_ops = ops_values[0];
@@ -158,7 +158,7 @@ function loadData(csvfile) {
 
     // throughput in megabytes
     const throughput_values = filenames.map(
-      (k) => (files[k].ops_sec * files[k].filesize) / 1024000,
+      k => (files[k].ops_sec * files[k].filesize) / 1024000
     );
     throughput_values.sort((a, b) => (a < b ? -1 : b < a ? 1 : 0));
     const avg_throughput = vmath_avg(throughput_values);
@@ -181,7 +181,7 @@ function loadData(csvfile) {
       min_throughput,
       max_throughput,
       mean_throughput,
-      sum_throughput,
+      sum_throughput
     });
   }
 
@@ -196,7 +196,7 @@ function loadData(csvfile) {
  */
 function vmath_avg(numbers) {
   // http://www.heikohoffmann.de/htmlthesis/node134.html
-  let avg = 0.0;
+  let avg = 0;
   let t = 1;
   for (const x of numbers) {
     avg += (x - avg) / t;
@@ -236,7 +236,7 @@ function createBarChart(data, dataValueKey, graphConfig) {
     top: size * 3,
     right: size,
     bottom: size * 2,
-    left: yAxisMinWidth,
+    left: yAxisMinWidth
   };
   const barHeight = Math.round(size * 2.25);
   const labelPadding = Math.round(barHeight * 0.15);
@@ -256,7 +256,7 @@ function createBarChart(data, dataValueKey, graphConfig) {
         ? 1
         : b[dataValueKey] < a[dataValueKey]
           ? -1
-          : 0,
+          : 0
     );
 
   const d3n = new D3Node();
@@ -265,32 +265,18 @@ function createBarChart(data, dataValueKey, graphConfig) {
   // Adapted from https://observablehq.com/@d3/horizontal-bar-chart
   const x = d3
     .scaleLinear()
-    .domain([
-      0,
-      d3.max(data, (d) => d[dataValueKey]),
-    ])
-    .range([
-      margin.left,
-      width - margin.right,
-    ]);
+    .domain([0, d3.max(data, d => d[dataValueKey])])
+    .range([margin.left, width - margin.right]);
   // .rangeRound([margin.left, width - margin.right])
 
   const y = d3
     .scaleBand()
     .domain(d3.range(data.length))
-    .rangeRound([
-      margin.top,
-      height - margin.bottom,
-    ])
+    .rangeRound([margin.top, height - margin.bottom])
     .padding(0.1);
 
   svg
-    .attr('viewBox', [
-      0,
-      0,
-      width,
-      height,
-    ])
+    .attr('viewBox', [0, 0, width, height])
     .attr('font-family', fontFamily)
     .attr('font-size', size);
 
@@ -306,7 +292,7 @@ function createBarChart(data, dataValueKey, graphConfig) {
     .attr('x', () => x(0))
     .attr('y', (_d, i) => y(i) + y.bandwidth() / 2)
     .attr('dx', -labelPadding * 2)
-    .text((d) => d.name);
+    .text(d => d.name);
 
   // bars
   svg
@@ -314,10 +300,10 @@ function createBarChart(data, dataValueKey, graphConfig) {
     .selectAll('rect')
     .data(data)
     .join('rect')
-    .attr('fill', (d) => color(d.name))
+    .attr('fill', d => color(d.name))
     .attr('x', x(0))
     .attr('y', (_d, i) => y(i))
-    .attr('width', (d) => x(d[dataValueKey]) - x(0))
+    .attr('width', d => x(d[dataValueKey]) - x(0))
     .attr('height', y.bandwidth());
 
   // value labes on top of bars
@@ -329,28 +315,28 @@ function createBarChart(data, dataValueKey, graphConfig) {
     .selectAll('text')
     .data(data)
     .join('text')
-    .attr('x', (d) => x(d[dataValueKey]))
+    .attr('x', d => x(d[dataValueKey]))
     .attr('y', (_d, i) => y(i) + y.bandwidth() / 2)
     .attr('alignment-baseline', 'central')
     .attr('dx', -labelPadding)
-    .text((d) => format(d[dataValueKey]))
-    .call((text) =>
+    .text(d => format(d[dataValueKey]))
+    .call(text =>
       text
-        .filter((d) => x(d[dataValueKey]) - x(0) < 40) // short bars
+        .filter(d => x(d[dataValueKey]) - x(0) < 40) // short bars
         .attr('dx', labelPadding)
         .attr('fill', 'black')
-        .attr('text-anchor', 'start'),
+        .attr('text-anchor', 'start')
     );
 
   // x axis
-  svg.append('g').call((g) =>
+  svg.append('g').call(g =>
     g
       .attr('transform', `translate(0,${margin.top})`)
       .call(d3.axisTop(x).ticks(xAxisTickCount, xAxisFormat))
-      .call((g) => g.select('.domain').remove())
+      .call(g => g.select('.domain').remove())
       .attr('font-family', fontFamily)
       .attr('font-size', xAxisLabelSize)
-      .attr('opacity', xAxisLabelOpacity),
+      .attr('opacity', xAxisLabelOpacity)
   );
 
   // y axis
@@ -380,7 +366,7 @@ function createMinMaxBarChart(data, graphConfig) {
     top: size * 3,
     right: size,
     bottom: size * 2,
-    left: size,
+    left: size
   };
   const barHeight = Math.round(size * 2.25);
   const labelPadding = Math.round(barHeight * 0.15);
@@ -394,12 +380,7 @@ function createMinMaxBarChart(data, graphConfig) {
   const svg = d3n.createSVG(width, height);
 
   svg
-    .attr('viewBox', [
-      0,
-      0,
-      width,
-      height,
-    ])
+    .attr('viewBox', [0, 0, width, height])
     .attr('font-family', fontFamily)
     .attr('font-size', size);
 
@@ -409,25 +390,16 @@ function createMinMaxBarChart(data, graphConfig) {
 
   const x = d3
     .scaleLog()
-    .domain([
-      d3.min(data, (d) => d.min),
-      d3.max(data, (d) => d.max),
-    ])
+    .domain([d3.min(data, d => d.min), d3.max(data, d => d.max)])
     // .range([margin.left, width - margin.right])
-    .rangeRound([
-      margin.left,
-      width - margin.right,
-    ]);
+    .rangeRound([margin.left, width - margin.right]);
 
   // console.log(x(1))
 
   const y = d3
     .scaleBand()
     .domain(d3.range(data.length))
-    .rangeRound([
-      margin.top,
-      height - margin.bottom,
-    ])
+    .rangeRound([margin.top, height - margin.bottom])
     .padding(0.1);
 
   // bars
@@ -436,10 +408,10 @@ function createMinMaxBarChart(data, graphConfig) {
     .selectAll('rect')
     .data(data)
     .join('rect')
-    .attr('fill', (d) => color(d.name))
-    .attr('x', (d) => x(d.min))
+    .attr('fill', d => color(d.name))
+    .attr('x', d => x(d.min))
     .attr('y', (_d, i) => y(i))
-    .attr('width', (d) => x(d.max) - x(d.min))
+    .attr('width', d => x(d.max) - x(d.min))
     .attr('height', y.bandwidth());
 
   // name label inside bar, center aligned
@@ -451,10 +423,10 @@ function createMinMaxBarChart(data, graphConfig) {
     .selectAll('text')
     .data(data)
     .join('text')
-    .attr('x', (d) => x(d.min) + (x(d.max) - x(d.min)) / 2)
+    .attr('x', d => x(d.min) + (x(d.max) - x(d.min)) / 2)
     .attr('y', (_d, i) => y(i) + y.bandwidth() / 2)
     .attr('alignment-baseline', 'central')
-    .text((d) => d.name);
+    .text(d => d.name);
 
   // min value inside bar, left aligned
   svg
@@ -465,11 +437,11 @@ function createMinMaxBarChart(data, graphConfig) {
     .selectAll('text')
     .data(data)
     .join('text')
-    .attr('x', (d) => x(d.min))
+    .attr('x', d => x(d.min))
     .attr('y', (_d, i) => y(i) + y.bandwidth() / 2)
     .attr('alignment-baseline', 'central')
     .attr('dx', labelPadding)
-    .text((d) => format(d.min));
+    .text(d => format(d.min));
 
   // max value inside bar, right aligned
   svg
@@ -480,21 +452,21 @@ function createMinMaxBarChart(data, graphConfig) {
     .selectAll('text')
     .data(data)
     .join('text')
-    .attr('x', (d) => x(d.min) + (x(d.max) - x(d.min)))
+    .attr('x', d => x(d.min) + (x(d.max) - x(d.min)))
     .attr('y', (_d, i) => y(i) + y.bandwidth() / 2)
     .attr('alignment-baseline', 'central')
     .attr('dx', -labelPadding)
-    .text((d) => format(d.max));
+    .text(d => format(d.max));
 
   // x axis
-  svg.append('g').call((g) =>
+  svg.append('g').call(g =>
     g
       .attr('transform', `translate(0,${margin.top})`)
       .call(d3.axisTop(x).ticks(width / (xAxisLabelSize * 10), format))
-      .call((g) => g.select('.domain').remove())
+      .call(g => g.select('.domain').remove())
       .attr('font-family', fontFamily)
       .attr('font-size', xAxisLabelSize)
-      .attr('opacity', xAxisLabelOpacity),
+      .attr('opacity', xAxisLabelOpacity)
   );
 
   // const yAxis = g => g
@@ -529,7 +501,7 @@ function writefile(dir, filename, contents) {
  */
 function optimizeSvg(svgText) {
   const { data } = optimize(svgText, {
-    multipass: true,
+    multipass: true
   });
   return data;
 }

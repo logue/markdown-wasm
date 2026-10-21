@@ -1,16 +1,15 @@
 {
   "name": "markdown-wasm-benchmarks",
-  "description": "Benchmark suite based on https://github.com/commonmark/commonmark.js bench",
-  "type": "module",
   "version": "0.1.9",
-  "author": "John MacFarlane",
   "private": true,
+  "description": "Benchmark suite based on https://github.com/commonmark/commonmark.js bench",
   "bugs": {
     "url": "https://github.com/jgm/commonmark.js/issues"
   },
   "license": "BSD-2-Clause",
+  "author": "John MacFarlane",
+  "type": "module",
   "main": "bench.js",
-  "packageManager": "pnpm@11.24.0",
   "scripts": {
     "bench": "node bench.ts ./samples",
     "graph": "node graph.ts results/bench.csv"
@@ -27,5 +26,6 @@
     "showdown": "^2.1.0",
     "svgo": "^4.1.0",
     "typescript": "^7.0.2"
-  }
+  },
+  "packageManager": "pnpm@11.25.0"
 }

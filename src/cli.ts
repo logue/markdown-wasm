@@ -33,7 +33,7 @@ export const templates: Record<string, Template> = {
 </body>
 </html>`,
 
-  minimal: (content) => `<!DOCTYPE html>
+  minimal: content => `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
@@ -44,7 +44,7 @@ export const templates: Record<string, Template> = {
 </body>
 </html>`,
 
-  plain: (content) => content,
+  plain: content => content
 };
 
 interface Heading {
@@ -70,7 +70,7 @@ interface TableOfContents {
 export function generateTableOfContents(
   html: string,
   minLevel = 2,
-  maxLevel = 4,
+  maxLevel = 4
 ): TableOfContents | undefined {
   const headingRegex = /<h([1-6])(?:\s[^>]*)?>(.+?)<\/h\1>/g;
   const headings: Heading[] = [];
@@ -84,7 +84,7 @@ export function generateTableOfContents(
       headings.push({
         level,
         text,
-        id,
+        id
       });
     }
     match = headingRegex.exec(html);
@@ -96,13 +96,13 @@ export function generateTableOfContents(
 
   // Replace heading IDs in HTML
   let modifiedHtml = html;
-  headings.forEach((h) => {
+  headings.forEach(h => {
     const regex = new RegExp(
       `<h${h.level}([^>]*)>([^<]*${h.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^<]*)</h${h.level}>`,
-      'i',
+      'i'
     );
-    modifiedHtml = modifiedHtml.replace(regex, (match) =>
-      match.replace(`<h${h.level}`, `<h${h.level} id="${h.id}"`),
+    modifiedHtml = modifiedHtml.replace(regex, match =>
+      match.replace(`<h${h.level}`, `<h${h.level} id="${h.id}"`)
     );
   });
 
@@ -110,7 +110,7 @@ export function generateTableOfContents(
   let tocHtml = '<strong>TOC</strong><ul>';
   let currentLevel = minLevel;
 
-  headings.forEach((h) => {
+  headings.forEach(h => {
     while (currentLevel < h.level) {
       tocHtml += '<ul>';
       currentLevel++;
@@ -126,7 +126,7 @@ export function generateTableOfContents(
 
   return {
     toc: tocHtml,
-    html: modifiedHtml,
+    html: modifiedHtml
   };
 }
 
@@ -144,7 +144,7 @@ export interface MarkdownConversionOptions {
  */
 export async function handleMarkdownConversion(
   input: string | undefined,
-  options: MarkdownConversionOptions,
+  options: MarkdownConversionOptions
 ): Promise<void> {
   try {
     // Initialize the WebAssembly module
@@ -181,7 +181,7 @@ export async function handleMarkdownConversion(
     let html = parse(markdown, {
       parseFlags,
       verbatimEntities: true,
-      xhtml: true,
+      xhtml: true
     }) as string;
 
     // Generate table of contents if requested
@@ -206,7 +206,7 @@ export async function handleMarkdownConversion(
 
     const finalHtml = templateFn(html, {
       title,
-      toc: toc || undefined,
+      toc: toc || undefined
     });
 
     // Output result
@@ -229,10 +229,10 @@ export async function handleMarkdownConversion(
  */
 export async function showAvailableTemplates(): Promise<void> {
   console.log('Available templates:\n');
-  Object.keys(templates).forEach((name) => {
+  Object.keys(templates).forEach(name => {
     console.log(`  • ${name}`);
   });
   console.log(
-    '\nUse with -t or --template option. Example: md2html input.md -t minimal',
+    '\nUse with -t or --template option. Example: md2html input.md -t minimal'
   );
 }
