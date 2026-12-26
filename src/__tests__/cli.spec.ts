@@ -40,11 +40,11 @@ describe('generateTableOfContents', () => {
     expect(result.toc).not.toContain('Subsection');
   });
 
-  it('should return empty string if no headings match', () => {
+  it('should return undefined if no headings match', () => {
     const html = '<p>No headings here</p>';
     const result = generateTableOfContents(html, 2, 4);
 
-    expect(result).toBe('');
+    expect(result).toBeUndefined();
   });
 
   it('should strip HTML tags from heading text', () => {

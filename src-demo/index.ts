@@ -55,7 +55,7 @@ const FLAG_GROUPS: Record<string, string[]> = {
 /** Get an element that must exist in `index.html`. */
 // rslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters
 function getElement<T extends HTMLElement>(id: string): T {
-  const element = document.getElementById(id);
+  const element = document.querySelector(`#${id}`);
   if (!element) {
     throw new Error(`Demo element not found: #${id}`);
   }

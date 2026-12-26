@@ -157,7 +157,7 @@ async function Module(moduleArg = {}) {
       return 0;
     },
     la = a => {
-      a = ((a - x.buffer.byteLength + 65535) / 65536) | 0;
+      a = ((a - x.buffer.byteLength + 65_535) / 65_536) | 0;
       try {
         return (x.grow(a), v(), 1);
       } catch {}
@@ -165,11 +165,11 @@ async function Module(moduleArg = {}) {
     ma = a => {
       var b = z.length;
       a >>>= 0;
-      if (a > 2147483648) return !1;
+      if (a > 2_147_483_648) return !1;
       for (var c = 1; c <= 4; c *= 2) {
         var d = b * (1 + 0.2 / c);
-        d = Math.min(d, a + 100663296);
-        if (la(Math.min(2147483648, Math.ceil(Math.max(a, d) / 65536) * 65536)))
+        d = Math.min(d, a + 100_663_296);
+        if (la(Math.min(2_147_483_648, Math.ceil(Math.max(a, d) / 65_536) * 65_536)))
           return !0;
       }
       return !1;
@@ -278,12 +278,12 @@ async function Module(moduleArg = {}) {
               (e & 240) == 224
                 ? ((e & 15) << 12) | (Q << 6) | ra
                 : ((e & 7) << 18) | (Q << 12) | (ra << 6) | (a[b++] & 63);
-            e < 65536
+            e < 65_536
               ? (d += String.fromCharCode(e))
-              : ((e -= 65536),
+              : ((e -= 65_536),
                 (d += String.fromCharCode(
-                  55296 | (e >> 10),
-                  56320 | (e & 1023)
+                  55_296 | (e >> 10),
+                  56_320 | (e & 1023)
                 )));
           }
         } else d += String.fromCharCode(e);
@@ -369,7 +369,7 @@ async function Module(moduleArg = {}) {
   Module.keepRuntimeAlive = () => !0;
   Module._emscripten_get_now = () => performance.now();
   Module._emscripten_resize_heap = ma;
-  Module.getHeapMax = () => 2147483648;
+  Module.getHeapMax = () => 2_147_483_648;
   Module.alignMemory = (a, b) => Math.ceil(a / b) * b;
   Module.growMemory = la;
   Module.ptrToString = function (a) {

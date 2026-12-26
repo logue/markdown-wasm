@@ -24,7 +24,7 @@ THE SOFTWARE.
 
 */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, extname, relative, resolve } from 'node:path';
+import path from 'node:path';
 
 import * as d3 from 'd3';
 import { D3Node } from 'd3-node';
@@ -47,7 +47,7 @@ function main() {
   }
 
   const data = loadData(process.argv[2]);
-  const outdir = dirname(resolve(process.argv[2]));
+  const outdir = path.dirname(path.resolve(process.argv[2]));
   // console.log({data})
 
   const commonGraphConfig = {
@@ -74,22 +74,22 @@ function main() {
       xAxisFormat: ',.0f',
       xAxisTickCount: commonGraphConfig.width / 50,
       format: mb => {
-        const bytes = mb * 1024000;
+        const bytes = mb * 1_024_000;
         return bytes <= 1024
           ? `${bytes.toFixed(0)}B/s`
-          : bytes <= 1024000
+          : bytes <= 1_024_000
             ? `${(bytes / 1024).toFixed(0)}kB/s`
-            : bytes <= 1024000000
-              ? `${(bytes / 1024000).toFixed(0)}MB/s`
-              : `${(bytes / 1024000000).toFixed(0)}GB/s`;
+            : bytes <= 1_024_000_000
+              ? `${(bytes / 1_024_000).toFixed(0)}MB/s`
+              : `${(bytes / 1_024_000_000).toFixed(0)}GB/s`;
       }
     })
   );
 
   const rangeData = data.map(d => ({
     name: d.name,
-    min: 1000000000 / d.max_ops, // convert to nanoseconds/op
-    max: 1000000000 / d.min_ops // convert to nanoseconds/op
+    min: 1_000_000_000 / d.max_ops, // convert to nanoseconds/op
+    max: 1_000_000_000 / d.min_ops // convert to nanoseconds/op
   }));
   writefile(
     outdir,
@@ -99,11 +99,11 @@ function main() {
       format: ns =>
         ns <= 1000
           ? `${ns.toFixed(0)}ns`
-          : ns <= 1000000
+          : ns <= 1_000_000
             ? `${(ns / 1000).toFixed(1)}us`
-            : ns <= 1000000000
-              ? `${(ns / 1000000).toFixed(1)}ms`
-              : `${(ns / 1000000000).toFixed(1)}s`
+            : ns <= 1_000_000_000
+              ? `${(ns / 1_000_000).toFixed(1)}ms`
+              : `${(ns / 1_000_000_000).toFixed(1)}s`
     })
   );
 
@@ -152,18 +152,18 @@ function loadData(csvfile) {
     ops_values.sort((a, b) => (a < b ? -1 : b < a ? 1 : 0));
     const avg_ops = vmath_avg(ops_values);
     const min_ops = ops_values[0];
-    const max_ops = ops_values[ops_values.length - 1];
+    const max_ops = ops_values.at(-1);
     const mean_ops = ops_values[Math.floor(ops_values.length / 2)];
     const sum_ops = ops_values.reduce((a, v) => a + v, 0);
 
     // throughput in megabytes
     const throughput_values = filenames.map(
-      k => (files[k].ops_sec * files[k].filesize) / 1024000
+      k => (files[k].ops_sec * files[k].filesize) / 1_024_000
     );
     throughput_values.sort((a, b) => (a < b ? -1 : b < a ? 1 : 0));
     const avg_throughput = vmath_avg(throughput_values);
     const min_throughput = throughput_values[0]; // Math.min(...throughput_values)
-    const max_throughput = throughput_values[throughput_values.length - 1];
+    const max_throughput = throughput_values.at(-1);
     const mean_throughput =
       throughput_values[Math.floor(throughput_values.length / 2)];
     const sum_throughput = throughput_values.reduce((a, v) => a + v, 0);
@@ -249,15 +249,13 @@ function createBarChart(data, dataValueKey, graphConfig) {
     graphConfig.xAxisTickCount || width / (xAxisLabelSize * 8);
   const color = graphConfig.color;
 
-  data = data
-    .slice()
-    .sort((a, b) =>
-      a[dataValueKey] < b[dataValueKey]
-        ? 1
-        : b[dataValueKey] < a[dataValueKey]
-          ? -1
-          : 0
-    );
+  data = data.toSorted((a, b) =>
+    a[dataValueKey] < b[dataValueKey]
+      ? 1
+      : b[dataValueKey] < a[dataValueKey]
+        ? -1
+        : 0
+  );
 
   const d3n = new D3Node();
   const svg = d3n.createSVG(width, height);
@@ -384,9 +382,7 @@ function createMinMaxBarChart(data, graphConfig) {
     .attr('font-family', fontFamily)
     .attr('font-size', size);
 
-  data = data
-    .slice()
-    .sort((a, b) => (a.max < b.max ? -1 : b.max < a.max ? 1 : 0));
+  data = data.toSorted((a, b) => (a.max < b.max ? -1 : b.max < a.max ? 1 : 0));
 
   const x = d3
     .scaleLog()
@@ -485,10 +481,10 @@ function createMinMaxBarChart(data, graphConfig) {
  * @param {string} contents
  */
 function writefile(dir, filename, contents) {
-  if (extname(filename).toLowerCase() === '.svg') {
+  if (path.extname(filename).toLowerCase() === '.svg') {
     contents = optimizeSvg(contents);
   }
-  filename = relative(process.cwd(), resolve(dir, filename));
+  filename = path.relative(process.cwd(), path.resolve(dir, filename));
 
   console.log(`write ${filename}`);
   writeFileSync(filename, contents, 'utf8');

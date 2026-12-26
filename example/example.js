@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 
+// rslint-disable-next-line import/no-relative-parent-imports
 import { parse, ready } from '../src/index.ts';
 
 await ready();
@@ -42,7 +43,9 @@ function benchmark(name, options) {
   let ntotal = 0;
   while (Date.now() - timeStart < 2000) {
     for (let i = 0; i < N; i++) {
-      global['dont-optimize-away'] = parse(source, options);
+      // Keeps the engine from optimizing the call away.
+      // rslint-disable-next-line unicorn/no-global-object-property-assignment
+      globalThis['dont-optimize-away'] = parse(source, options);
     }
     ntotal += N;
   }

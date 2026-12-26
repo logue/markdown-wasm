@@ -8,39 +8,39 @@
  */
 export const ParseFlags: Record<string, number> = {
   /** In TEXT, collapse non-trivial whitespace into single ' ' */
-  COLLAPSE_WHITESPACE: 0x0001,
+  COLLAPSE_WHITESPACE: 0x00_01,
   /** Do not require space in ATX headers ( ###header ) */
-  PERMISSIVE_ATX_HEADERS: 0x0002,
+  PERMISSIVE_ATX_HEADERS: 0x00_02,
   /** Recognize URLs as links even without <...> */
-  PERMISSIVE_URL_AUTO_LINKS: 0x0004,
+  PERMISSIVE_URL_AUTO_LINKS: 0x00_04,
   /** Recognize e-mails as links even without <...> */
-  PERMISSIVE_EMAIL_AUTO_LINKS: 0x0008,
+  PERMISSIVE_EMAIL_AUTO_LINKS: 0x00_08,
   /** Disable indented code blocks. (Only fenced code works) */
-  NO_INDENTED_CODE_BLOCKS: 0x0010,
+  NO_INDENTED_CODE_BLOCKS: 0x00_10,
   /** Disable raw HTML blocks. */
-  NO_HTML_BLOCKS: 0x0020,
+  NO_HTML_BLOCKS: 0x00_20,
   /** Disable raw HTML (inline). */
-  NO_HTML_SPANS: 0x0040,
+  NO_HTML_SPANS: 0x00_40,
   /** Enable tables extension. */
-  TABLES: 0x0100,
+  TABLES: 0x01_00,
   /** Enable strikethrough extension. */
-  STRIKETHROUGH: 0x0200,
+  STRIKETHROUGH: 0x02_00,
   /** Enable WWW autolinks (without proto; just 'www.') */
-  PERMISSIVE_WWW_AUTOLINKS: 0x0400,
+  PERMISSIVE_WWW_AUTOLINKS: 0x04_00,
   /** Enable task list extension. */
-  TASK_LISTS: 0x0800,
+  TASK_LISTS: 0x08_00,
   /** Enable $ and $$ containing LaTeX equations. */
-  LATEX_MATH_SPANS: 0x1000,
+  LATEX_MATH_SPANS: 0x10_00,
   /** Enable wiki links extension. */
-  WIKI_LINKS: 0x2000,
+  WIKI_LINKS: 0x20_00,
   /** Enable underline extension (disables '_' for emphasis) */
-  UNDERLINE: 0x4000,
+  UNDERLINE: 0x40_00,
 
-  PERMISSIVE_AUTOLINKS: 0x0008 | 0x0004 | 0x400, // PERMISSIVE_EMAIL_AUTO_LINKS | PERMISSIVE_URL_AUTO_LINKS | PERMISSIVE_WWW_AUTOLINKS
-  NO_HTML: 0x0020 | 0x0040, // NO_HTML_BLOCKS | NO_HTML_SPANS
+  PERMISSIVE_AUTOLINKS: 0x00_08 | 0x00_04 | 0x4_00, // PERMISSIVE_EMAIL_AUTO_LINKS | PERMISSIVE_URL_AUTO_LINKS | PERMISSIVE_WWW_AUTOLINKS
+  NO_HTML: 0x00_20 | 0x00_40, // NO_HTML_BLOCKS | NO_HTML_SPANS
 
   /** Default flags */
-  DEFAULT: 0x0001 | 0x0002 | 0x0004 | 0x0200 | 0x0100 | 0x0800, //  COLLAPSE_WHITESPACE | PERMISSIVE_ATX_HEADERS | PERMISSIVE_URL_AUTO_LINKS | STRIKETHROUGH | TABLES | TASK_LISTS
+  DEFAULT: 0x00_01 | 0x00_02 | 0x00_04 | 0x02_00 | 0x01_00 | 0x08_00, //  COLLAPSE_WHITESPACE | PERMISSIVE_ATX_HEADERS | PERMISSIVE_URL_AUTO_LINKS | STRIKETHROUGH | TABLES | TASK_LISTS
 
   /* Convenient sets of flags corresponding to well-known Markdown dialects.
    *
@@ -53,7 +53,7 @@ export const ParseFlags: Record<string, number> = {
    */
   DIALECT_COMMONMARK: 0,
   /** Github Style */
-  DIALECT_GITHUB: 0x0008 | 0x0004 | 0x400 | 0x0100 | 0x0200 | 0x0800 // PERMISSIVE_AUTO_LINKS | TABLES | STRIKETHROUGH | TASK_LISTS
+  DIALECT_GITHUB: 0x00_08 | 0x00_04 | 0x4_00 | 0x01_00 | 0x02_00 | 0x08_00 // PERMISSIVE_AUTO_LINKS | TABLES | STRIKETHROUGH | TASK_LISTS
 };
 
 /** ParseFlag type */

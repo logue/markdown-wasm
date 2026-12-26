@@ -6,8 +6,6 @@ import type { ParseOptions } from '@/types/ParseOptions';
 import init from '@/generated/markdown.js';
 import { ParseFlags } from '@/types/ParseFlags';
 
-export { type MarkdownModule, ParseFlags };
-
 /** Markdown Wasm Module */
 let Module: MarkdownModule;
 let moduleInitialized = false;
@@ -52,7 +50,7 @@ export const ready = async (): Promise<MarkdownModule> => {
  */
 const OutputFlags: Record<string, number> = {
   /** Output DebugLog */
-  Debug: 1 << 0,
+  Debug: 1,
   /** Use entity reference character */
   VerbatimEntities: 1 << 1,
   /** Remove UTF-8 BOM */
@@ -247,7 +245,8 @@ function createOnCodeBlockFunction(
 function as_byte_array(something: Uint8Array | string | number[]): Uint8Array {
   if (typeof something === 'string') {
     return new TextEncoder().encode(something);
-  } else if (something instanceof Uint8Array) {
+  }
+  if (something instanceof Uint8Array) {
     return something;
   }
   return new Uint8Array(something);
@@ -366,3 +365,6 @@ function werrCheck(): void {
     throw err;
   }
 }
+
+export { type MarkdownModule } from '@/generated/markdown';
+export { ParseFlags } from '@/types/ParseFlags';

@@ -7,6 +7,7 @@ import { program } from 'commander';
 import {
   handleMarkdownConversion,
   showAvailableTemplates
+  // rslint-disable-next-line import/no-relative-parent-imports
 } from '../src/cli.ts';
 
 interface PackageJson {

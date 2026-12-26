@@ -323,10 +323,11 @@ define.lint(
     unicornPlugin,
     jsxA11yPlugin
   }) => [
+    // `ignores` must live in its own object to act as a global ignore.
+    { ignores: IGNORE_PATTERNS },
     {
-      ignores: IGNORE_PATTERNS,
       languageOptions: {
-        lobals: {
+        globals: {
           ...globals.browser,
           ...globals.nodeBuiltin
         },
@@ -469,7 +470,8 @@ define.lint(
       files: YAML_FILES,
       plugins: ['yml']
     })),
-    prettierPlugin.rules
+    // Must come last: turns off the rules that conflict with Prettier.
+    { rules: prettierPlugin.rules }
   ]
 );
 

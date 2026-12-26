@@ -1,4 +1,4 @@
-import { basename } from 'node:path';
+import path from 'node:path';
 import process from 'node:process';
 
 // rslint-disable-next-line import/no-relative-parent-imports
@@ -62,7 +62,7 @@ const _logerr = logerr;
 
 export { _logerr as logerr };
 
-const logprefix = `${basename(process.argv[1])}:`;
+const logprefix = `${path.basename(process.argv[1])}:`;
 
 function log(...args) {
   console.log(logprefix, ...args);
@@ -77,7 +77,7 @@ export { _inspectBuf as inspectBuf };
 
 function inspectBuf(buf, otherbuf) {
   process.stderr.write(buf);
-  if (buf[buf.length - 1] !== 0x0A) {
+  if (buf.at(-1) !== 0x0a) {
     process.stderr.write('<no-ending-line-break>\n');
   }
   console.error(wave);
@@ -94,7 +94,7 @@ function inspectBuf(buf, otherbuf) {
     const b = buf[i];
 
     let style = styleNone;
-    if (b < 0x20 && b !== 0x09 && b !== 0x0A && b !== 0x0D) {
+    if (b < 0x20 && b !== 0x09 && b !== 0x0a && b !== 0x0d) {
       // byte is unexpected control character (except TAB, CR, LF)
       style = styleErr;
     } else if (otherbuf && otherbuf[i] !== b) {
@@ -103,7 +103,7 @@ function inspectBuf(buf, otherbuf) {
 
     process.stderr.write(`${style(b.toString(16).padStart(2, '0'))} `);
 
-    if (b === 0x0A) {
+    if (b === 0x0a) {
       process.stderr.write('\n');
     }
   }

@@ -22,7 +22,7 @@ export const templates: Record<string, Template> = {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${options.title || 'Document'}</title>
+  <title>${options.title ?? 'Document'}</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.css" integrity="sha512-Hasfm7Iv5AG2/v5DSRXetpC33VjyPBXn5giooMag2EgSbiJ2Xp4GGvYGKSvc68SiJIflF/WrbDFdNmtlZHE5HA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
@@ -65,7 +65,7 @@ interface TableOfContents {
  * @param html HTML content
  * @param minLevel Minimum heading level (2-6)
  * @param maxLevel Maximum heading level (2-6)
- * @returns TOC + rewritten HTML (with heading ids), or an empty string when no headings matched.
+ * @returns TOC + rewritten HTML (with heading ids), or `undefined` when no headings matched.
  */
 export function generateTableOfContents(
   html: string,
@@ -80,7 +80,7 @@ export function generateTableOfContents(
     const level = Number.parseInt(match[1], 10);
     if (level >= minLevel && level <= maxLevel) {
       const text = match[2].replace(/<[^>]+>/g, ''); // Remove any HTML tags
-      const id = `heading-${headings.length}`;
+      const id = `heading-${String(headings.length)}`;
       headings.push({
         level,
         text,
@@ -96,21 +96,22 @@ export function generateTableOfContents(
 
   // Replace heading IDs in HTML
   let modifiedHtml = html;
-  headings.forEach(h => {
+  for (const h of headings) {
+    const tag = `h${String(h.level)}`;
     const regex = new RegExp(
-      `<h${h.level}([^>]*)>([^<]*${h.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^<]*)</h${h.level}>`,
+      `<${tag}([^>]*)>([^<]*${h.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^<]*)</${tag}>`,
       'i'
     );
     modifiedHtml = modifiedHtml.replace(regex, match =>
-      match.replace(`<h${h.level}`, `<h${h.level} id="${h.id}"`)
+      match.replace(`<${tag}`, () => `<${tag} id="${h.id}"`)
     );
-  });
+  }
 
   // Generate TOC HTML
   let tocHtml = '<strong>TOC</strong><ul>';
   let currentLevel = minLevel;
 
-  headings.forEach(h => {
+  for (const h of headings) {
     while (currentLevel < h.level) {
       tocHtml += '<ul>';
       currentLevel++;
@@ -120,7 +121,7 @@ export function generateTableOfContents(
       currentLevel--;
     }
     tocHtml += `<li><a href="#${h.id}">${h.text}</a></li>`;
-  });
+  }
 
   tocHtml += '</ul>'.repeat(currentLevel - minLevel + 1);
 
@@ -152,21 +153,21 @@ export async function handleMarkdownConversion(
 
     let markdown: string;
 
-    // Read from stdin if no input file provided
-    if (!input) {
+    // Read from stdin if no input file is provided
+    if (input) {
+      // Read from file
+      const inputPath = path.resolve(input);
+      markdown = await fs.readFile(inputPath, 'utf-8');
+    } else {
       // Read from stdin
       const chunks: string[] = [];
       process.stdin.setEncoding('utf-8');
 
-      for await (const chunk of process.stdin) {
+      for await (const chunk of process.stdin as AsyncIterable<string>) {
         chunks.push(chunk);
       }
 
       markdown = chunks.join('');
-    } else {
-      // Read from file
-      const inputPath = path.resolve(input);
-      markdown = await fs.readFile(inputPath, 'utf-8');
     }
 
     // Parse flags
@@ -185,8 +186,8 @@ export async function handleMarkdownConversion(
     }) as string;
 
     // Generate table of contents if requested
-    const tocMinLevel = Number.parseInt(String(options.tocMin), 10) || 2;
-    const tocMaxLevel = Number.parseInt(String(options.tocMax), 10) || 4;
+    const tocMinLevel = Math.trunc(Number(options.tocMin)) || 2;
+    const tocMaxLevel = Math.trunc(Number(options.tocMax)) || 4;
     let toc = '';
     if (tocMinLevel <= tocMaxLevel) {
       const result = generateTableOfContents(html, tocMinLevel, tocMaxLevel);
@@ -197,7 +198,10 @@ export async function handleMarkdownConversion(
     }
 
     // Select template
-    const templateFn = templates[options.template ?? ''] || templates.default;
+    const templateName = options.template ?? 'default';
+    const templateFn = Object.hasOwn(templates, templateName)
+      ? templates[templateName]
+      : templates.default;
 
     // Generate final HTML
     const title = input
@@ -219,7 +223,9 @@ export async function handleMarkdownConversion(
       console.log(finalHtml);
     }
   } catch (error) {
-    console.error(`Error: ${error instanceof Error ? error.message : error}`);
+    console.error(
+      `Error: ${error instanceof Error ? error.message : String(error)}`
+    );
     process.exit(1);
   }
 }
@@ -227,11 +233,11 @@ export async function handleMarkdownConversion(
 /**
  * Show available templates
  */
-export async function showAvailableTemplates(): Promise<void> {
+export function showAvailableTemplates(): void {
   console.log('Available templates:\n');
-  Object.keys(templates).forEach(name => {
+  for (const name of Object.keys(templates)) {
     console.log(`  • ${name}`);
-  });
+  }
   console.log(
     '\nUse with -t or --template option. Example: md2html input.md -t minimal'
   );

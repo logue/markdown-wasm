@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import path from 'node:path';
 import process from 'node:process';
 import { TextDecoder } from 'node:util';
 
@@ -12,6 +12,8 @@ import { micromark } from 'micromark';
 import { Remarkable } from 'remarkable';
 import Showdown from 'showdown';
 
+// `@/` points at the build output here, which may not exist when linting.
+// rslint-disable-next-line import/no-unresolved
 import { ParseFlags, parse, ready } from '@/index';
 
 /** setup markdownit */
@@ -80,7 +82,7 @@ await writeBenchmarkResults();
  * toCSV
  */
 function csv(values: string[]): string {
-  return values.map(s => String(s).replace(/,/g, '\\,')).join(',');
+  return values.map(s => String(s).replace(/,/g, String.raw`\,`)).join(',');
 }
 
 /**
@@ -136,8 +138,8 @@ async function benchmarkFile(benchfile: string) {
  */
 async function writeBenchmarkResults() {
   try {
-    const resultsDir = join(benchmarkRootDir, 'results');
-    const csvPath = join(resultsDir, 'bench.csv');
+    const resultsDir = path.join(benchmarkRootDir, 'results');
+    const csvPath = path.join(resultsDir, 'bench.csv');
 
     // Ensure results directory exists
     await mkdir(resultsDir, {
