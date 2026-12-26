@@ -17,15 +17,15 @@
   "devDependencies": {
     "benchmark": "^2.1.4",
     "commonmark": "^0.31.2",
-    "d3": "^7.9.0",
-    "d3-node": "^4.0.2",
-    "markdown-it": "^15.0.1",
-    "marked": "^18.0.11",
-    "micromark": "^4.0.2",
+    "d3": "^7.9.2",
+    "d3-node": "^4.1.1",
+    "markdown-it": "^15.2.1",
+    "marked": "^18.4.4",
+    "micromark": "^4.0.3",
     "remarkable": "^2.0.1",
     "showdown": "^2.1.0",
     "svgo": "^4.1.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
-  "packageManager": "pnpm@11.25.0"
+  "packageManager": "pnpm@12.31.0"
 }

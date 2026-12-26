@@ -1,3 +1,4 @@
+import { pluginSass } from '@rsbuild/plugin-sass';
 import { pluginTypeCheck } from '@rsbuild/plugin-type-check';
 import { RsdoctorRspackPlugin } from '@rsdoctor/rspack-plugin';
 import { define } from 'rstack';
@@ -190,7 +191,7 @@ define.lib({
  * @see {@link https://rsbuild.rs/config | Rsbuild Config}
  */
 define.app({
-  plugins: [pluginTypeCheck()],
+  plugins: [pluginSass(), pluginTypeCheck()],
   output: {
     assetPrefix: './',
     // Served by the documentation site and embedded on its Playground page.

@@ -1,28 +1,52 @@
+lockfile:
+  format: v13
+
 # Do not enforce minimum release age for dependencies.
 # Version selection is delegated to package.json constraints.
 minimumReleaseAge: 0
 
 # None of these install scripts are needed to build the documentation site.
 allowBuilds:
-  '@carbon/colors': false
-  '@carbon/feature-flags': false
-  '@carbon/grid': false
-  '@carbon/icon-helpers': false
-  '@carbon/icons': false
-  '@carbon/layout': false
-  '@carbon/motion': false
-  '@carbon/styles': false
-  '@carbon/themes': false
-  '@carbon/type': false
-  '@carbon/utilities': false
-  '@carbon/web-components': false
-  '@ibm/plex': false
-  '@ibm/plex-mono': false
-  '@ibm/plex-sans': false
-  '@ibm/plex-sans-arabic': false
-  '@ibm/plex-sans-devanagari': false
-  '@ibm/plex-sans-hebrew': false
-  '@ibm/plex-sans-thai': false
-  '@ibm/plex-sans-thai-looped': false
-  '@ibm/plex-serif': false
-  '@parcel/watcher': false
+  # Carbon / IBM Plex postinstall scripts only send telemetry.
+  "@carbon/colors": false
+  "@carbon/feature-flags": false
+  "@carbon/grid": false
+  "@carbon/icon-helpers": false
+  "@carbon/icons": false
+  "@carbon/layout": false
+  "@carbon/motion": false
+  "@carbon/styles": false
+  "@carbon/themes": false
+  "@carbon/type": false
+  "@carbon/utilities": false
+  "@carbon/web-components": false
+  "@ibm/plex": false
+  "@ibm/plex-mono": false
+  "@ibm/plex-sans": false
+  "@ibm/plex-sans-arabic": false
+  "@ibm/plex-sans-devanagari": false
+  "@ibm/plex-sans-hebrew": false
+  "@ibm/plex-sans-thai": false
+  "@ibm/plex-sans-thai-looped": false
+  "@ibm/plex-serif": false
+  "@parcel/watcher": false
+
+overrides:
+  parse5: ">=8.1.1"
+
+packages:
+  - benchmark
+
+permissions:
+  "@rspress/core":
+    skills:
+      [
+        rspress-best-practices,
+        rspress-custom-theme,
+        rspress-description-generator,
+        rspress-docs-generator,
+      ]
+  rstack:
+    skills: true
+  taze:
+    skills: true

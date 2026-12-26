@@ -1,6 +1,10 @@
 /* rslint-disable @typescript-eslint/no-explicit-any */
 declare module '*.css';
 // declare module '*.scss';
+declare module '@carbon/icons/es/*' {
+  const icon: import('@carbon/web-components/es/components/icon/icon.js').default['icon'];
+  export default icon;
+}
 declare module '*?raw' {
   const content: string;
   export default content;

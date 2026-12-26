@@ -48,14 +48,14 @@ When you open the project in VS Code, you'll be prompted to install recommended 
 All tools are configured in `rstack.config.ts` through `define.lib`, `define.app`,
 `define.doc`, `define.test`, `define.lint`, and `define.fmt`.
 
-| Directory    | Contents                                                        |
-| ------------ | --------------------------------------------------------------- |
-| `src/`       | Library source. `src/generated/` holds the compiled wasm binary |
-| `native/`    | C source (md4c and the HTML renderer) and CMake configuration   |
-| `src-demo/`  | Demo in plain TypeScript, embedded on the Playground page       |
-| `src-docs/`  | Rspress documentation (`en`, `ja`, `zh`)                        |
-| `theme/`     | Rspress theme entry (`@c60/rspress`)                            |
-| `benchmark/` | Comparison with other Markdown libraries                        |
+| Directory    | Contents                                                                                 |
+| ------------ | ---------------------------------------------------------------------------------------- |
+| `src/`       | Library source. `src/generated/` holds the compiled wasm binary                          |
+| `native/`    | C source (md4c and the HTML renderer) and CMake configuration                            |
+| `src-demo/`  | Demo (Carbon Web Components, `vue-codemirror6/wc-auto`), embedded on the Playground page |
+| `src-docs/`  | Rspress documentation (`en`, `ja`, `zh`)                                                 |
+| `theme/`     | Rspress theme entry (`@c60/rspress`)                                                     |
+| `benchmark/` | Comparison with other Markdown libraries                                                 |
 
 Build output (not committed):
 

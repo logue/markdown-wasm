@@ -30,17 +30,21 @@ export function connectToParent(setDark: (dark: boolean) => void): void {
   document.documentElement.dataset.embedded = '';
   const { origin } = globalThis.location;
 
-  globalThis.addEventListener('message', (event: MessageEvent<unknown>) => {
-    if (event.origin === origin && isSetThemeMessage(event.data)) {
-      setDark(event.data.dark);
-    }
-  });
-
-  new ResizeObserver(() => {
+  function postHeight(): void {
     const message: ResizeIframeMessage = {
       type: 'resize-iframe',
       height: String(Math.ceil(document.body.getBoundingClientRect().height))
     };
     globalThis.parent.postMessage(message, origin);
-  }).observe(document.body);
+  }
+
+  globalThis.addEventListener('message', (event: MessageEvent<unknown>) => {
+    if (event.origin === origin && isSetThemeMessage(event.data)) {
+      setDark(event.data.dark);
+      // Heights posted before the parent page was hydrated are lost, so send it again.
+      postHeight();
+    }
+  });
+
+  new ResizeObserver(postHeight).observe(document.body);
 }

@@ -43,82 +43,122 @@
   </head>
 
   <body>
-    <header class="site-header">
-      <strong>markdown-wasm demo</strong>
-      <nav>
-        <a href="https://logue.dev/markdown-wasm/">Documentation</a>
-        <a href="https://github.com/logue/markdown-wasm" aria-label="GitHub">
-          <svg
-            width="20"
-            height="20"
-            fill="currentColor"
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <path
-              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-            />
-          </svg>
-        </a>
-        <button id="theme-toggle" type="button" aria-pressed="false">
-          Dark mode
-        </button>
-      </nav>
-    </header>
-
-    <main>
-      <section class="options" aria-label="Parser options">
-        <div class="option-row">
-          <label>
-            Preset
-            <select id="preset">
-              <option value="DEFAULT">DEFAULT</option>
-              <option value="DIALECT_GITHUB">DIALECT_GITHUB</option>
-              <option value="DIALECT_COMMONMARK">DIALECT_COMMONMARK</option>
-            </select>
-          </label>
-          <label><input id="xhtml" type="checkbox" checked /> XHTML</label>
-          <label>
-            <input id="anchors" type="checkbox" checked /> Heading anchors
-          </label>
-          <label>
-            <input id="entities" type="checkbox" checked /> Keep entities
-          </label>
-        </div>
-        <details>
-          <summary>Parser flags</summary>
-          <div id="flags" class="flags"></div>
-        </details>
-      </section>
-
-      <div class="panes">
-        <section class="pane">
-          <div class="pane-header">
-            <label for="markdown-input">Markdown</label>
-          </div>
-          <textarea id="markdown-input" spellcheck="false"></textarea>
-        </section>
-        <section class="pane" aria-label="Output">
-          <div class="pane-header">
-            <div class="view-switch" role="group" aria-label="Output format">
-              <button id="show-preview" type="button" aria-pressed="true">
-                Preview
-              </button>
-              <button id="show-source" type="button" aria-pressed="false">
-                HTML
-              </button>
-            </div>
-            <span id="status" role="status">Loading markdown.wasm…</span>
-          </div>
-          <article id="preview" class="markdown-body"></article>
-          <pre id="source" tabindex="0" aria-label="HTML output" hidden></pre>
-        </section>
+    <cds-header id="site-header" aria-label="markdown-wasm demo">
+      <cds-header-name href="https://logue.dev/markdown-wasm/" prefix="">
+        markdown-wasm demo
+      </cds-header-name>
+      <div class="header-global">
+        <cds-toggle
+          id="theme-toggle"
+          hidelabel
+          label-a="Dark"
+          label-b="Light"
+          label-text="Dark mode"
+          size="sm"
+        ></cds-toggle>
+        <cds-header-global-action
+          id="github"
+          tooltip-text="GitHub"
+          tooltip-alignment="right"
+          aria-label="GitHub"
+        >
+          <cds-icon id="github-icon" slot="icon"></cds-icon>
+        </cds-header-global-action>
       </div>
+    </cds-header>
 
-      <p class="note">
-        Raw HTML is disabled in this demo with <code>ParseFlags.NO_HTML</code>.
-        Code blocks are highlighted by highlight.js after rendering.
-      </p>
+    <main class="app-main">
+      <cds-grid id="page-grid" with-row-gap>
+        <cds-column class="intro" sm="4" md="8" lg="16">
+          <h1 class="page-title">Markdown to HTML</h1>
+          <p class="lead">
+            Edit the Markdown source. It is converted by <code>parse()</code> on
+            every change.
+          </p>
+        </cds-column>
+
+        <cds-column sm="4" md="8" lg="4">
+          <cds-select id="preset" label-text="Preset" value="DEFAULT">
+            <cds-select-item value="DEFAULT">DEFAULT</cds-select-item>
+            <cds-select-item value="DIALECT_GITHUB">
+              DIALECT_GITHUB
+            </cds-select-item>
+            <cds-select-item value="DIALECT_COMMONMARK">
+              DIALECT_COMMONMARK
+            </cds-select-item>
+          </cds-select>
+        </cds-column>
+        <cds-column sm="4" md="8" lg="12">
+          <cds-checkbox-group
+            legend-text="Output options"
+            orientation="horizontal"
+          >
+            <cds-checkbox id="xhtml" checked label-text="XHTML"></cds-checkbox>
+            <cds-checkbox
+              id="anchors"
+              checked
+              label-text="Heading anchors"
+            ></cds-checkbox>
+            <cds-checkbox
+              id="entities"
+              checked
+              label-text="Keep entities"
+            ></cds-checkbox>
+          </cds-checkbox-group>
+        </cds-column>
+        <cds-column sm="4" md="8" lg="16">
+          <cds-accordion>
+            <cds-accordion-item title="Parser flags">
+              <cds-grid id="flags" with-row-gap></cds-grid>
+            </cds-accordion-item>
+          </cds-accordion>
+        </cds-column>
+
+        <cds-column sm="4" md="4" lg="8">
+          <div class="pane-header">
+            <h2 class="pane-title">Markdown</h2>
+          </div>
+          <code-mirror id="markdown-input"></code-mirror>
+        </cds-column>
+        <cds-column sm="4" md="4" lg="8">
+          <div class="pane-header">
+            <h2 class="pane-title">Output</h2>
+            <cds-content-switcher id="view" size="sm" value="preview">
+              <cds-content-switcher-item value="preview">
+                Preview
+              </cds-content-switcher-item>
+              <cds-content-switcher-item value="html">
+                HTML
+              </cds-content-switcher-item>
+            </cds-content-switcher>
+          </div>
+          <article id="preview" class="markdown-body" tabindex="0"></article>
+          <code-mirror id="html-output" hidden></code-mirror>
+        </cds-column>
+
+        <cds-column sm="4" md="8" lg="16">
+          <p id="status" class="status" role="status">Loading markdown.wasm…</p>
+          <cds-inline-notification
+            title="Raw HTML is disabled"
+            hide-close-button
+            kind="info"
+            low-contrast
+          >
+            <span slot="subtitle">
+              This demo always sets <code>ParseFlags.NO_HTML</code>. Code blocks
+              in the preview are highlighted by highlight.js.
+            </span>
+          </cds-inline-notification>
+        </cds-column>
+      </cds-grid>
     </main>
+
+    <footer id="site-footer" class="app-footer">
+      <p>
+        &copy; 2019-2020 Rasmus Andersson, 2023-2026
+        <a href="https://logue.dev/">Logue</a>. Licensed under the
+        <a href="https://opensource.org/license/mit">MIT License</a>.
+      </p>
+    </footer>
   </body>
 </html>
