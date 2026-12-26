@@ -52,10 +52,11 @@ target_link_options(markdown PRIVATE
     "-sWASM=1"
 )
 
-# Vite で node:module を静的 import として扱わせないためのパッチ
+# ブラウザー向けバンドルで node:module が解決されないよう、import を使わない形に置き換えるパッチ
+# (process.getBuiltinModule は Node.js 20.16 / 22.3 以降で利用可能)
 # sed の BSD/GNU 差異を避けるため Python で安全に置換する
 add_custom_command(TARGET markdown POST_BUILD
-    COMMAND python3 -c "from pathlib import Path; p = Path(r'${OUTPUT_DIR}/markdown.js'); s = p.read_text(); s = s.replace('await import(\"node:module\")', 'await import(/* @vite-ignore */(\"node:\"+\"module\"))'); p.write_text(s)"
-    COMMENT "Vite 向けに node:module import を @vite-ignore 付きの式へ置換中..."
+    COMMAND python3 -c "from pathlib import Path; p = Path(r'${OUTPUT_DIR}/markdown.js'); s = p.read_text(); s = s.replace('await import(\"node:module\")', 'globalThis.process.getBuiltinModule(\"node:module\")'); p.write_text(s)"
+    COMMENT "node:module の import を process.getBuiltinModule に置換中..."
     VERBATIM
 )

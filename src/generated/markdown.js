@@ -6,9 +6,8 @@ async function Module(moduleArg = {}) {
       globalThis.process?.versions?.node &&
       globalThis.process?.type != 'renderer';
   if (f) {
-    let { createRequire: a } = await import(
-      /* @vite-ignore */ 'node:' + 'module'
-    );
+    let { createRequire: a } =
+      globalThis.process.getBuiltinModule('node:module');
     var g = a(import.meta.url);
   }
   var h = (a, b) => {

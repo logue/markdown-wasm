@@ -1,0 +1,50 @@
+name: Build and deploy documentation
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master, next]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to push to the gh-pages branch
+    steps:
+      - name: Checkout ✔
+        uses: actions/checkout@v7
+
+      - name: Install pnpm 📦
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: Install Node.js ⚡️
+        uses: actions/setup-node@v7
+        with:
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+          node-version: 26
+
+      - name: Install dependencies 🧩
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Build demo and docs 🔧
+        run: pnpm run build:docs
+
+      # GitHub Pages serves this repository from the gh-pages branch.
+      - name: Deploy to gh-pages 🚀
+        if: github.event_name != 'pull_request'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: docs

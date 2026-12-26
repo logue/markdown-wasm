@@ -3,8 +3,10 @@
   "include": ["env.d.ts", "src/**/*", "src-demo/**/*"],
   "exclude": ["**/node_modules", "**/.*/", "src/**/__tests__/*"],
   "compilerOptions": {
-    "lib": ["DOM"],
-    "outDir": "demo",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "declaration": false,
+    "emitDeclarationOnly": false,
+    "noEmit": true,
     "rootDir": "./",
     "tsBuildInfoFile": "./.rstack/tsconfig.rsbuild.tsbuildinfo"
   }

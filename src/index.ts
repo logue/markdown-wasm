@@ -17,8 +17,8 @@ let tmpPtr = 0;
 /**
  * Initialize the underlying WebAssembly module.
  *
- * This MUST be awaited before calling {@link parse}. Subsequent calls are cheap and
- * will return the same readiness promise once initialization has started.
+ * This MUST be awaited before calling {@link parse}. Call it once per page or process:
+ * every call instantiates the wasm module again and replaces the previous instance.
  *
  * Lifecycle:
  *  - Loads and instantiates the wasm binary (network or file system depending on env)
@@ -29,26 +29,20 @@ let tmpPtr = 0;
  * await ready();
  * const html = parse('# Hello');
  *
- * @returns Resolves when the wasm runtime is ready.
+ * @returns The initialized low-level wasm module. Most users can ignore it.
  */
 export const ready = async (): Promise<MarkdownModule> => {
-  const initWithOptions = init;
-
-  Module = await initWithOptions({
-    locateFile: (filename: string) => {
-      if (filename === 'markdown.wasm') {
-        return new URL(`./generated/${filename}`, import.meta.url).href;
-      }
-      return filename;
-    }
-  });
+  // Do not pass `locateFile`: the generated loader ignores its return value, while
+  // without it the loader uses `new URL('markdown.wasm', import.meta.url)`, which
+  // bundlers can statically detect and emit as an asset.
+  Module = await init();
   moduleInitialized = true;
 
   Module.addOnPostRun(() => {
     tmpPtr = Module._wrealloc(0, 4);
   });
 
-  return await Module.ready;
+  return Module;
 };
 
 /**

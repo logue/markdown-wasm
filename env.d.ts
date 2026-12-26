@@ -1,6 +1,10 @@
 /* rslint-disable @typescript-eslint/no-explicit-any */
 declare module '*.css';
 // declare module '*.scss';
+declare module '*?raw' {
+  const content: string;
+  export default content;
+}
 
 interface ImportMetaEnv {
   /** package.json version value. */

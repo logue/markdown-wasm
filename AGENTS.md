@@ -1,16 +1,16 @@
 # AGENTS.md
 
-You are an expert in TypeScript, Rsbuild, Rslib, Rstest, and library development. You write maintainable, performant, and accessible code.
+You are an expert in TypeScript, Rstack (Rsbuild, Rslib, Rspress, Rstest), and library development. You write maintainable, performant, and accessible code.
 
 ## Setup & Overview
 
-- **Build tool**: Rslib (for build library), Rsbuild (for demo site)
-- **Linter**: Rslint and Biome (with `@logue/biome-plugins` custom rules)
+- **Build tools**: Rstack (Rslib for the library, Rsbuild for the demo, Rspress for the documentation site)
+- **Linter**: Rslint and Prettier
 - **Testing**: Rstest
 - **Language**: TypeScript 7
 - **Package manager**: pnpm (do not use npm or yarn)
 
-**Last updated**: 2026-08-28
+**Last updated**: 2026-12-27
 **Verified with**: `package.json` in this repository
 
 ### Tool Versions
@@ -20,9 +20,8 @@ See `package.json` for authoritative dependency versions.
 This guide assumes:
 
 - TypeScript 7.0.2 or later
-- Rsbuild 2.2.1 or later
-- Rslib 0.23.2 or later
-- Rstest 0.11.10 or later
+- rstack 0.8.5 or later
+- @rspress/core 2.2.1 or later
 
 **If you encounter version-related issues, check `package.json` directly—it is the source of truth.**
 
@@ -46,55 +45,66 @@ When you open the project in VS Code, you'll be prompted to install recommended 
 
 ### Project Structure
 
-This project uses two complementary build tools:
+All tools are configured in `rstack.config.ts` through `define.lib`, `define.app`,
+`define.doc`, `define.test`, `define.lint`, and `define.fmt`.
 
-- **Rslib** - Builds the library for distribution (ESM, CJS, etc.)
-  - Command: `pnpm run build`
-  - Output: `dist/` (published to npm)
-  - Configuration: `rslib.config.ts`, `tsconfig.rslib.json`
-- **Rsbuild** - Builds the demo and documentation site
-  - Command: `pnpm run build:demo`
-  - Output: `demo/` (for manual testing and validation)
-  - Configuration: `rsbuild.config.ts`, `tsconfig.rsbuild.json`
-  - Purpose: Interactive demo to verify library functionality during development
+| Directory    | Contents                                                        |
+| ------------ | --------------------------------------------------------------- |
+| `src/`       | Library source. `src/generated/` holds the compiled wasm binary |
+| `native/`    | C source (md4c and the HTML renderer) and CMake configuration   |
+| `src-demo/`  | Demo in plain TypeScript, embedded on the Playground page       |
+| `src-docs/`  | Rspress documentation (`en`, `ja`, `zh`)                        |
+| `theme/`     | Rspress theme entry (`@c60/rspress`)                            |
+| `benchmark/` | Comparison with other Markdown libraries                        |
 
-#### TypeScript Configuration Strategy
+Build output (not committed):
+
+- `dist/` - Library, published to npm
+- `src-docs/public/demo/` - Demo, served by the documentation site
+- `docs/` - Documentation site, deployed to GitHub Pages
 
 TypeScript configurations are organized by **tool name, not by purpose**:
 
-- `tsconfig.rslib.json` - Library bundling configuration
-- `tsconfig.rsbuild.json` - Demo/documentation site configuration
-- `tsconfig.rstest.json` - Testing configuration (if applicable)
+- `tsconfig.rslib.json` - Library source and declaration generation
+- `tsconfig.rsbuild.json` - Demo application
+- `tsconfig.rspress.json` - Documentation site and theme
+- `tsconfig.rstest.json` - Tests
 
-This approach eliminates conditional branching based on build purpose.
-Instead, each tool has its own explicit configuration namespace,
-making the build pipeline transparent and maintainable.
+### Generated Files
 
-### Development Workflow
-
-- `pnpm run dev` - Watch mode for library
-- `pnpm run dev:docs` - Local dev server for demo site with hot reload
+`src/generated/markdown.js` and `markdown.wasm` are created by `pnpm run build:wasm`,
+which requires Emscripten. Do not edit them by hand; change `native/` instead and
+commit the rebuilt files. `native/CMakeLists.txt` patches the generated loader after the build.
 
 ## Commands
 
-- `pnpm run build` - Build the library for production
-- `pnpm run build:demo` - Build the demo site
-- `pnpm run dev` - Watch mode for library
-- `pnpm run dev:demo` - Dev server with hot reload
-- `pnpm run preview` - Preview the built demo site
+- `pnpm run dev` - Start the demo with hot reload
+- `pnpm run dev:lib` - Watch mode for the library
+- `pnpm run dev:docs` - Build the demo and start the documentation server
+- `pnpm run build` - Build the library into `dist/`
+- `pnpm run build:wasm` - Rebuild the wasm binary from C (requires Emscripten)
+- `pnpm run build:demo` - Build the demo into `src-docs/public/demo/`
+- `pnpm run build:docs` - Build the demo and the documentation into `docs/`
+- `pnpm run preview` - Preview the built demo
+- `pnpm run preview:docs` - Preview the built documentation site
 - `pnpm run test` - Run tests
 - `pnpm run test:watch` - Watch mode for tests
-- `pnpm run lint` - Lint and format all code (Biome + Rslint)
-- `pnpm run inspect` - Inspect final rslib config
-- `pnpm run inspect:demo` - Inspect final rsbuild config
+- `pnpm run lint` - Lint and format all code (Rslint + Prettier)
 - `pnpm run clean` - Remove build artifacts
-- `pnpm run clean:hard` - Remove build artifact and build caches.
+- `pnpm run clean:hard` - Remove build artifacts and build caches
+
+## Localization
+
+- The demo (`src-demo/`) is English only.
+- Pages in `src-docs/en/`, `src-docs/ja/`, and `src-docs/zh/` mirror each other: same files,
+  headings, tables, and code blocks. Update all three together.
 
 ## Documentation
 
-- Mmodule Federation: <https://module-federation.io/llms.txt>
+- Rstack: <https://rstack.rs/llms.txt>
 - Rslib: <https://rslib.rs/llms.txt>
 - Rsbuild: <https://rsbuild.rs/llms.txt>
+- Rspress: <https://rspress.rs/llms.txt>
 - Rslint: <https://rslint.rs/llms.txt>
 - Rstest: <https://rstest.rs/llms.txt>
 

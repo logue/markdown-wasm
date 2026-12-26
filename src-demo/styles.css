@@ -1,0 +1,274 @@
+/* Colors follow the Carbon white / g100 themes used by the documentation site. */
+:root {
+  color-scheme: light;
+  --background: #fff;
+  --layer: #f4f4f4;
+  --border: #c6c6c6;
+  --text: #161616;
+  --text-secondary: #525252;
+  --link: #0f62fe;
+  --focus: #0f62fe;
+  --code-keyword: #8a3ffc;
+  --code-string: #198038;
+  --code-number: #005d5d;
+  --code-title: #0043ce;
+  --code-comment: #6f6f6f;
+  --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', Menlo, Consolas, monospace;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #161616;
+  --layer: #262626;
+  --border: #525252;
+  --text: #f4f4f4;
+  --text-secondary: #c6c6c6;
+  --link: #78a9ff;
+  --focus: #fff;
+  --code-keyword: #be95ff;
+  --code-string: #42be65;
+  --code-number: #3ddbd9;
+  --code-title: #78a9ff;
+  --code-comment: #a8a8a8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--link);
+}
+
+code,
+pre,
+textarea {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+button,
+select {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--background);
+}
+
+.site-header,
+.site-header nav,
+.option-row,
+.pane-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.site-header {
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header svg {
+  display: block;
+}
+
+/* The documentation site has its own header and theme switch. */
+:root[data-embedded] .site-header {
+  display: none;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+:root[data-embedded] main {
+  padding: 0;
+}
+
+.options {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--layer);
+}
+
+.options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.options summary {
+  cursor: pointer;
+}
+
+.flags {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.25rem 1rem;
+  padding-top: 0.5rem;
+}
+
+.flags code {
+  font-size: 0.75rem;
+}
+
+.panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  height: 36rem;
+  border: 1px solid var(--border);
+}
+
+.pane-header {
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--layer);
+}
+
+.view-switch {
+  display: flex;
+}
+
+#status,
+.note {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.note {
+  margin: 0;
+}
+
+#markdown-input,
+#preview,
+#source {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+}
+
+#markdown-input,
+#source {
+  border: 0;
+  background: var(--background);
+  color: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+#markdown-input {
+  resize: none;
+}
+
+#source {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (width < 42rem) {
+  .panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pane {
+    height: 24rem;
+  }
+}
+
+/*
+  github-markdown-css picks its palette from `prefers-color-scheme`, which does not
+  follow the theme toggle, so its variables are mapped onto the colors above.
+  `:root` raises the specificity above its own `.markdown-body` rules.
+*/
+:root .markdown-body {
+  color-scheme: inherit;
+  --fontStack-sansSerif: var(--font-sans);
+  --fontStack-monospace: var(--font-mono);
+  --fgColor-default: var(--text);
+  --fgColor-muted: var(--text-secondary);
+  --fgColor-accent: var(--link);
+  --bgColor-default: var(--background);
+  --bgColor-muted: var(--layer);
+  --bgColor-neutral-muted: var(--layer);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-neutral-muted: var(--border);
+  --focus-outlineColor: var(--focus);
+  font-size: 0.875rem;
+}
+
+/* highlight.js */
+.hljs-keyword,
+.hljs-literal,
+.hljs-type {
+  color: var(--code-keyword);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: var(--code-string);
+}
+
+.hljs-number,
+.hljs-attr,
+.hljs-built_in {
+  color: var(--code-number);
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-name {
+  color: var(--code-title);
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-meta {
+  color: var(--code-comment);
+}

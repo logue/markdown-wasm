@@ -33,7 +33,7 @@ dist/
 docs/
 demo/
 storybook-static/
-native/
+native/build/
 
 # Environment
 .env
