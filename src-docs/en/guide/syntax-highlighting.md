@@ -1,5 +1,5 @@
 ---
-description: Highlight code blocks in the generated HTML, and the current state of the onCodeBlock option.
+description: Highlight code blocks in the generated HTML, after rendering or during parsing with the onCodeBlock option.
 ---
 
 # Syntax Highlighting
@@ -24,6 +24,23 @@ The [Playground](../playground) works this way.
 
 ## The `onCodeBlock` option
 
+`onCodeBlock` replaces the contents of each code block during parsing, so it also works without a DOM. It receives the language, or an empty string if there is none, and the unescaped code:
+
+```ts
+import { parse, ready } from '@logue/markdown-wasm';
+import hljs from 'highlight.js/lib/common';
+
+await ready();
+element.innerHTML = parse(source, {
+  onCodeBlock: (langname, body) =>
+    hljs.getLanguage(langname)
+      ? hljs.highlight(String(body), { language: langname }).value
+      : null
+});
+```
+
+Return `null` or an empty string to keep the default, escaped output.
+
 :::warning
-`onCodeBlock` is meant to replace the contents of each code block during parsing. In the current version it receives an empty string for the first fenced block, its result is added after the original code, and inline code can disappear from the output. Do not use it until this is fixed.
+The returned value is inserted into `<pre><code>` as HTML, without escaping. Escape any part of `body` that you return yourself.
 :::

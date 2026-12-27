@@ -66,7 +66,7 @@ Raw HTML in the Markdown source is passed through by default, including `<script
 parse(source, { parseFlags: ParseFlags.DEFAULT | ParseFlags.NO_HTML });
 ```
 
-This alone does not make the output safe. `allowJSURIs: false`, the default, removes plain `javascript:` links, but not image sources, other schemes such as `data:`, or URLs hidden with character references. Always run the result through a sanitizer such as [DOMPurify](https://github.com/cure53/DOMPurify) before you show input from other people:
+This alone does not make the output safe. `allowJSURIs: false`, the default, removes `javascript:` links, including those written with character references, but not image sources or other schemes such as `data:`. Always run the result through a sanitizer such as [DOMPurify](https://github.com/cure53/DOMPurify) before you show input from other people:
 
 ```ts
 import DOMPurify from 'dompurify';

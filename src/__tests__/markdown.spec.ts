@@ -2,6 +2,8 @@ import { describe, expect, it } from 'rstack/test';
 
 import spec from 'commonmark-spec'; // eslint-disable-line import/no-unresolved
 
+import type { ParseOptions } from '@/types/ParseOptions';
+
 import { ParseFlags, parse, ready } from '@/index';
 
 await ready();
@@ -114,6 +116,100 @@ describe('XHTML Test', () => {
         xhtml: false
       })
     ).toBe('<hr>\n');
+  });
+});
+
+describe('javascript: links', () => {
+  const sources = {
+    plain: '[a](javascript:x)',
+    'mixed case': '[a](JavaScript:x)',
+    autolink: '<javascript:x>',
+    'reference link': '[a]\n\n[a]: &#106;avascript:x',
+    'decimal entity': '[a](&#106;avascript:x)',
+    'hexadecimal entity': '[a](java&#x53;cript:x)',
+    'colon entity': '[a](javascript&colon;x)',
+    'tab entity': '[a](java&Tab;script:x)',
+    'line break entity': '[a](java&NewLine;script&#13;:x)',
+    'leading control character': '[a](&#1;javascript:x)',
+    'leading space': '[a](<&#32; javascript:x>)',
+    'backslash escape': String.raw`[a](javascript\:x)`
+  };
+
+  for (const [name, source] of Object.entries(sources)) {
+    for (const verbatimEntities of [true, false]) {
+      it(`removes the URL: ${name}, verbatimEntities: ${String(verbatimEntities)}`, () => {
+        expect(parse(source, { verbatimEntities })).toContain('<a href="">');
+      });
+    }
+  }
+
+  it('keeps the URL when allowed', () => {
+    expect(parse('[a](&#106;avascript:x)', { allowJSURIs: true })).toBe(
+      '<p><a href="&#106;avascript:x">a</a></p>\n'
+    );
+  });
+
+  it('keeps other URLs', () => {
+    for (const url of [
+      'https://example.com/?a=1&amp;b=javascript:x',
+      'javascript',
+      'javascripts:x',
+      './javascript:x',
+      '&unknown;javascript:x'
+    ]) {
+      expect(parse(`[a](${url})`)).not.toContain('href=""');
+    }
+  });
+});
+
+describe('onCodeBlock', () => {
+  const run = (
+    source: string,
+    onCodeBlock: NonNullable<ParseOptions['onCodeBlock']>
+  ) => parse(source, { onCodeBlock });
+
+  it('receives the language and the unescaped body of every block', () => {
+    const calls: unknown[][] = [];
+    run('```js\na < b\n\n  c\n```\n\n~~~\nx\n~~~\n\n    y\n', (...args) => {
+      calls.push(args);
+      return '';
+    });
+    expect(calls).toEqual([
+      ['js', 'a < b\n\n  c\n'],
+      ['', 'x\n'],
+      ['', 'y\n']
+    ]);
+  });
+
+  it('replaces the body with the returned HTML', () => {
+    expect(run('```js\nabc\n```', () => '<b>あ</b>')).toBe(
+      '<pre><code class="language-js"><b>あ</b></code></pre>\n'
+    );
+    expect(run('```\nabc\n```', () => new Uint8Array([120]))).toBe(
+      '<pre><code>x</code></pre>\n'
+    );
+  });
+
+  it('falls back to the escaped body', () => {
+    const source = '```\na < b\0\n```';
+    const expected = '<pre><code>a &lt; b\u{FFFD}\n</code></pre>\n';
+    expect(parse(source)).toBe(expected);
+    // rslint-disable-next-line unicorn/no-null -- `null` is part of the API.
+    expect(run(source, () => null)).toBe(expected);
+    expect(run(source, () => '')).toBe(expected);
+  });
+
+  it('leaves the text around code blocks alone', () => {
+    expect(run('`a`\n\n```\nb\n```\n\n`c` d', () => 'B')).toBe(
+      '<p><code>a</code></p>\n<pre><code>B</code></pre>\n<p><code>c</code> d</p>\n'
+    );
+  });
+
+  it('handles output that makes the wasm memory grow', () => {
+    const large = 'x'.repeat(20_000_000);
+    const html = run('```\na\n```\n\n```\nb\n```', () => large) as string;
+    const block = `<pre><code>${large}</code></pre>\n`;
+    expect(html === block + block).toBe(true);
   });
 });
 

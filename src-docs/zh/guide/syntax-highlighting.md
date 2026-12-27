@@ -1,5 +1,5 @@
 ---
-description: 为生成的 HTML 中的代码块添加高亮,以及 onCodeBlock 选项的现状。
+description: 在渲染后,或通过 onCodeBlock 选项在解析过程中,为生成的 HTML 中的代码块添加高亮。
 ---
 
 # 语法高亮
@@ -24,6 +24,23 @@ for (const block of element.querySelectorAll('pre code[class^="language-"]')) {
 
 ## `onCodeBlock` 选项
 
+`onCodeBlock` 会在解析过程中替换每个代码块的内容,因此在没有 DOM 的环境中也能使用。回调会收到语言名称(没有时为空字符串)和未转义的代码:
+
+```ts
+import { parse, ready } from '@logue/markdown-wasm';
+import hljs from 'highlight.js/lib/common';
+
+await ready();
+element.innerHTML = parse(source, {
+  onCodeBlock: (langname, body) =>
+    hljs.getLanguage(langname)
+      ? hljs.highlight(String(body), { language: langname }).value
+      : null
+});
+```
+
+返回 `null` 或空字符串时,会保留默认的转义输出。
+
 :::warning
-`onCodeBlock` 用于在解析过程中替换每个代码块的内容。但在当前版本中,第一个围栏代码块会收到空字符串,返回值会被追加到原始代码之后,行内代码也可能从输出中消失。在修复之前请不要使用。
+返回值会作为 HTML 直接插入 `<pre><code>`,不会经过转义。如果要自行返回 `body` 的内容,请先进行转义。
 :::

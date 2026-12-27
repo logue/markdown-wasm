@@ -18,7 +18,6 @@ description: markdown-wasm の概要、対応している構文、制限事項�
 
 - 出力はサニタイズされません。[信頼できない入力](./usage#untrusted-input)を参照してください。
 - リスト項目内の改行や実体参照の書き方など、生成される HTML が CommonMark の参照出力と異なる箇所があります。
-- `onCodeBlock` オプションは現在正しく動作しません。[シンタックスハイライト](./syntax-highlighting)を参照してください。
 
 ## ベンチマーク
 
