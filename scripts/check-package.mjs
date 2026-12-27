@@ -63,7 +63,8 @@ console.log(parse('# hello', { disableHeadlineAnchors: true }));`
   // Fails if a declaration file is missing: `parse` would accept anything.
   writeFileSync(
     path.join(project, 'types.ts'),
-    `import { parse, ParseFlags, ready } from '${name}';
+    `import { parse, ParseFlags, ready, type ParseOptions } from '${name}';
+export const options: ParseOptions = { xhtml: false };
 const module = await ready();
 export const heap: Uint8Array = module.HEAPU8;
 parse('', { parseFlags: ParseFlags.DEFAULT, onCodeBlock: lang => lang });

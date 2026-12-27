@@ -368,3 +368,5 @@ function werrCheck(): void {
 
 export { type MarkdownModule } from '@/types/MarkdownModule';
 export { ParseFlags } from '@/types/ParseFlags';
+export { type MarkdownOutput } from '@/types/MarkdownOutput';
+export { type ParseOptions } from '@/types/ParseOptions';
