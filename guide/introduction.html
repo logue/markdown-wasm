@@ -6,12 +6,12 @@
 <script>{;var defaultLang = "en", langs = ["en","ja","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, base = "/markdown-wasm", cleanPathname = pathname.startsWith(base) ? pathname.slice(base.length) || '/' : pathname, pathSegments = cleanPathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (currentLang === defaultLang && langs.includes(targetLang) && targetLang !== defaultLang) {;var newPathSegments = pathSegments.slice();newPathSegments.splice(0, 0, targetLang);;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && cleanPathname.endsWith('/') ? '/' : '';window.location['replace'](base + newPathname + trailingSlash + search);};};};}</script>
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
 <link href="/markdown-wasm/static/css/styles.6efd58f8cb.css" rel="stylesheet">
-<link rel="preload" href="/markdown-wasm/static/js/async/route-85dbe7843ad0.325d6b0ed5.js" as="script">
+<link rel="preload" href="/markdown-wasm/static/js/async/route-85dbe7843ad0.091865ffc1.js" as="script">
 <script defer src="/markdown-wasm/static/js/styles.a46abc5408.js"></script>
 <script defer src="/markdown-wasm/static/js/lib-react.6a7687d1f4.js"></script>
 <script defer src="/markdown-wasm/static/js/lib-router.68caa16b0e.js"></script>
 <script defer src="/markdown-wasm/static/js/dv.e4f1bc8157.js"></script>
-<script defer src="/markdown-wasm/static/js/index.c9f2760bd3.js"></script>
+<script defer src="/markdown-wasm/static/js/index.3f16e80fe9.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.2.1">
 <meta name="author" content="Logue">
@@ -43,7 +43,7 @@
 <cds-list-item>The generated HTML differs from the CommonMark reference output in places, such as line breaks inside list items and how entities are written.</cds-list-item>
 </cds-unordered-list>
 <h2 class="rp-toc-include" id="benchmarks"><a href="#benchmarks" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Benchmarks</h2>
-<p>The <a href="https://github.com/logue/markdown-wasm/tree/master/benchmark" target="_blank" rel="noopener noreferrer" class="rp-link"><code>benchmark</code> directory</a> compares markdown-wasm with commonmark, markdown-it, marked, micromark, remarkable, and showdown.</p>
+<p>The <a href="https://github.com/logue/markdown-wasm/tree/master/benchmark" target="_blank" rel="noopener noreferrer" class="rp-link"><code>benchmark</code> directory</a> compares markdown-wasm with commonmark, markdown-it, marked, micromark, and remarkable.</p>
 <h2 class="rp-toc-include" id="next-steps"><a href="#next-steps" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Next steps</h2>
 <cds-unordered-list>
 <cds-list-item><a href="/markdown-wasm/guide/getting-started" class="rp-link">Getting started</a>: install the package and convert your first document.</cds-list-item>

@@ -19,7 +19,7 @@
 
 ## 基准测试
 
-[`benchmark` 目录](https://github.com/logue/markdown-wasm/tree/master/benchmark)将 markdown-wasm 与 commonmark、markdown-it、marked、micromark、remarkable 和 showdown 进行了比较。
+[`benchmark` 目录](https://github.com/logue/markdown-wasm/tree/master/benchmark)将 markdown-wasm 与 commonmark、markdown-it、marked、micromark 和 remarkable 进行了比较。
 
 ## 下一步
 

@@ -14,7 +14,7 @@
 `,(0,s.jsx)(r.li,{children:"The generated HTML differs from the CommonMark reference output in places, such as line breaks inside list items and how entities are written."}),`
 `]}),`
 `,(0,s.jsxs)(r.h2,{id:"benchmarks",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#benchmarks",children:"#"}),"Benchmarks"]}),`
-`,(0,s.jsxs)(r.p,{children:["The ",(0,s.jsxs)(r.a,{href:"https://github.com/logue/markdown-wasm/tree/master/benchmark",rel:"noopener noreferrer",target:"_blank",children:[(0,s.jsx)(r.code,{children:"benchmark"})," directory"]})," compares markdown-wasm with commonmark, markdown-it, marked, micromark, remarkable, and showdown."]}),`
+`,(0,s.jsxs)(r.p,{children:["The ",(0,s.jsxs)(r.a,{href:"https://github.com/logue/markdown-wasm/tree/master/benchmark",rel:"noopener noreferrer",target:"_blank",children:[(0,s.jsx)(r.code,{children:"benchmark"})," directory"]})," compares markdown-wasm with commonmark, markdown-it, marked, micromark, and remarkable."]}),`
 `,(0,s.jsxs)(r.h2,{id:"next-steps",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#next-steps",children:"#"}),"Next steps"]}),`
 `,(0,s.jsxs)(r.ul,{children:[`
 `,(0,s.jsxs)(r.li,{children:[(0,s.jsx)(r.a,{href:"/guide/getting-started.html",children:"Getting started"}),": install the package and convert your first document."]}),`

@@ -19,7 +19,7 @@
 
 ## ベンチマーク
 
-[`benchmark` ディレクトリ](https://github.com/logue/markdown-wasm/tree/master/benchmark)で、commonmark、markdown-it、marked、micromark、remarkable、showdown と比較しています。
+[`benchmark` ディレクトリ](https://github.com/logue/markdown-wasm/tree/master/benchmark)で、commonmark、markdown-it、marked、micromark、remarkable と比較しています。
 
 ## 次のステップ
 

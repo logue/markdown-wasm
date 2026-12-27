@@ -14,7 +14,7 @@
 `,(0,s.jsx)(r.li,{children:"生成的 HTML 在某些地方与 CommonMark 参考输出不同,例如列表项内的换行和实体的写法。"}),`
 `]}),`
 `,(0,s.jsxs)(r.h2,{id:"基准测试",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#基准测试",children:"#"}),"基准测试"]}),`
-`,(0,s.jsxs)(r.p,{children:[(0,s.jsxs)(r.a,{href:"https://github.com/logue/markdown-wasm/tree/master/benchmark",rel:"noopener noreferrer",target:"_blank",children:[(0,s.jsx)(r.code,{children:"benchmark"})," 目录"]}),"将 markdown-wasm 与 commonmark、markdown-it、marked、micromark、remarkable 和 showdown 进行了比较。"]}),`
+`,(0,s.jsxs)(r.p,{children:[(0,s.jsxs)(r.a,{href:"https://github.com/logue/markdown-wasm/tree/master/benchmark",rel:"noopener noreferrer",target:"_blank",children:[(0,s.jsx)(r.code,{children:"benchmark"})," 目录"]}),"将 markdown-wasm 与 commonmark、markdown-it、marked、micromark 和 remarkable 进行了比较。"]}),`
 `,(0,s.jsxs)(r.h2,{id:"下一步",children:[(0,s.jsx)(r.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#下一步",children:"#"}),"下一步"]}),`
 `,(0,s.jsxs)(r.ul,{children:[`
 `,(0,s.jsxs)(r.li,{children:[(0,s.jsx)(r.a,{href:"/zh/guide/getting-started.html",children:"快速开始"}),":安装并转换第一个文档。"]}),`
