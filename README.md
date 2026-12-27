@@ -1,200 +1,117 @@
 # @logue/markdown-wasm
 
-[![jsdelivr CDN](https://data.jsdelivr.com/v1/package/npm/@logue/markdown-wasm/badge)](https://www.jsdelivr.com/package/npm/@logue/markdown-wasm)
-[![NPM Downloads](https://img.shields.io/npm/dm/@logue/markdown-wasm.svg?style=flat)](https://www.npmjs.com/package/@logue/markdown-wasm)
-[![Open in unpkg](https://img.shields.io/badge/Open%20in-unpkg-blue)](https://uiwjs.github.io/npm-unpkg/#/pkg/@logue/markdown-wasm/file/README.md)
 [![npm version](https://img.shields.io/npm/v/@logue/markdown-wasm.svg)](https://www.npmjs.com/package/@logue/markdown-wasm)
-[![Open in Gitpod](https://shields.io/badge/Open%20in-Gitpod-green?logo=Gitpod)](https://gitpod.io/#https://github.com/logue/@logue/markdown-wasm)
-[![Twitter Follow](https://img.shields.io/twitter/follow/logue256?style=plastic)](https://twitter.com/logue256)
+[![NPM Downloads](https://img.shields.io/npm/dm/@logue/markdown-wasm.svg?style=flat)](https://www.npmjs.com/package/@logue/markdown-wasm)
+[![jsdelivr CDN](https://data.jsdelivr.com/v1/package/npm/@logue/markdown-wasm/badge)](https://www.jsdelivr.com/package/npm/@logue/markdown-wasm)
+[![Open in unpkg](https://img.shields.io/badge/Open%20in-unpkg-blue)](https://uiwjs.github.io/npm-unpkg/#/pkg/@logue/markdown-wasm/file/README.md)
+[![Open in Gitpod](https://shields.io/badge/Open%20in-Gitpod-green?logo=Gitpod)](https://gitpod.io/#https://github.com/logue/markdown-wasm)
+[![X Follow](https://img.shields.io/twitter/follow/logue256?style=plastic)](https://twitter.com/logue256)
+[![GitHub Sponsors](https://img.shields.io/github/sponsors/logue?label=Sponsor&logo=github&color=ea4aaa)](https://github.com/sponsors/logue)
 
 Very fast Markdown parser & HTML renderer implemented in WebAssembly
 
-- Zero dependencies (47.46 kB gzipped without minify.)
-- Portable & safe (WASM executes in isolated memory and can run almost anywhere)
-- [Simple API](#api)
-- [Very fast](#benchmarks)
-- Based on [md4c](http://github.com/mity/md4c) — compliant to the CommonMark specification
+**[Documentation](https://logue.dev/markdown-wasm/)** · **[Playground](https://logue.dev/markdown-wasm/playground)** · [日本語](https://logue.dev/markdown-wasm/ja/) · [简体中文](https://logue.dev/markdown-wasm/zh/)
 
-Notice: This fork replaces md4c to `0.4.8`, and some options are available. It also works with nested lists that didn't parse properly in the original.
+- Portable & safe (WASM executes in isolated memory and can run almost anywhere)
+- [Simple API](https://logue.dev/markdown-wasm/api/)
+- [Very fast](#benchmarks)
+- Based on [md4c](http://github.com/mity/md4c)
 
 ## Install
 
 ```sh
-yarn add markdown-wasm
+pnpm add @logue/markdown-wasm
 ```
 
 ## Examples
 
-ES module with WASM loaded separately
+ES module
 
 ```js
-import { ready, parse } from './dist/markdown.es.js';
+import { parse, ready } from '@logue/markdown-wasm';
+
 await ready();
 console.log(parse('# hello\n*world*'));
 ```
 
-CDN Usage. The entry point is `markdown`.
+Web browser
 
 ```html
-<script
-  src="https://cdn.jsdelivr.net/npm/@logue/markdown-wasm@latest/dist/markdown.iife.js"
-  crossorigin="anonymous"
-></script>
+<script src="https://cdn.jsdelivr.net/npm/@logue/markdown-wasm@1/dist/index.umd.js"></script>
 <script>
-  await markdown.ready();
-  console.log(markdown.parse('# hello\n*world*'));
+  MarkdownWasm.ready().then(() => {
+    console.log(MarkdownWasm.parse('# hello\n*world*'));
+  });
 </script>
+```
+
+The output is not sanitized. See [Untrusted input](https://logue.dev/markdown-wasm/guide/usage#untrusted-input) before you render Markdown written by other people.
+
+## CLI Usage
+
+```shell
+md2html [FILE] [-o FILE] [-t NAME]
+```
+
+### Options
+
+| Switch             | Type    | Default   | Description                                               |
+| ------------------ | ------- | --------- | --------------------------------------------------------- |
+| `--version`        | boolean |           | Show version number                                       |
+| `--help`           | boolean |           | Show help                                                 |
+| `-o`, `--output`   | string  |           | Output file path                                          |
+| `-t`, `--template` | string  | `default` | Template name                                             |
+| `--toc-min`        | number  | `2`       | Minimum heading level to include in the table of contents |
+| `--toc-max`        | number  | `4`       | Maximum heading level to include in the table of contents |
+| `--html`           | boolean | `false`   | Allow HTML in the input                                   |
+
+### CLI Examples
+
+Convert input.md to output.html.
+
+```shell
+md2html input.md -o output.html
+cat input.md | md2html > output.html Convert input.md to output.html.
 ```
 
 ## API
 
-```ts
-/* eslint-disable spaced-comment */
-/// <reference types="emscripten" />
-
-import { MarkdownModule } from './src/markdown';
-
-/** Load Markdown wasm */
-export function ready(): Promise<MarkdownModule>;
-
-/**
- * parse reads markdown source at s and converts it to HTML.
- * When output is a byte array, it will be a reference.
- *
- * @param source - markdown source text
- * @param options - parse options
- */
-export function parse(
-  source: string | Uint8Array,
-  options?: ParseOptions
-): Uint8Array | string | null;
-
-/** ParseFlag type */
-export type ParseFlagsType = (typeof ParseFlags)[keyof typeof ParseFlags];
-
-/** Options for the parse function */
-export interface ParseOptions {
-  /** Customize parsing. Defaults to ParseFlags.DEFAULT */
-  parseFlags?: ParseFlagsType | number;
-
-  /** Select output format. Defaults to "html" */
-  format?: 'html' | 'xhtml';
-
-  /**
-   * bytes=true causes parse() to return the result as a Uint8Array instead of a string.
-   *
-   * The returned Uint8Array is only valid until the next call to parse().
-   * If you need to keep the returned data around, call Uint8Array.slice() to make a copy,
-   * as each call to parse() uses the same underlying memory.
-   *
-   * This only provides a performance benefit when you never need to convert the output
-   * to a string. In most cases you're better off leaving this unset or false.
-   */
-  bytes?: boolean;
-
-  /** Allow "javascript:" in links */
-  allowJSURIs?: boolean;
-
-  /**
-   * Optional callback which if provided is called for each code block.
-   * langname holds the "language tag", if any, of the block.
-   *
-   * The returned value is inserted into the resulting HTML verbatim, without HTML escaping.
-   * Thus, you should take care of properly escaping any special HTML characters.
-   *
-   * If the function returns null or undefined, or an exception occurs, the body will be
-   * included as-is after going through HTML escaping.
-   *
-   * Note that use of this callback has an adverse impact on performance as it casues
-   * calls and data to be bridged between WASM and JS on every invocation.
-   */
-  onCodeBlock?: (
-    langname: string,
-    body: Uint8Array
-  ) => Uint8Array | string | null;
-
-  /** Disable anchor tag in headlines. Defaults to `false` */
-  disableHeadlineAnchors?: boolean;
-}
-
-/** ParseFlags */
-export declare const ParseFlags: {
-  /** In TEXT, collapse non-trivial whitespace into single ' ' */
-  readonly COLLAPSE_WHITESPACE: 0x0001;
-  /** Do not require space in ATX headers ( ###header ) */
-  readonly PERMISSIVE_ATX_HEADERS: 0x0002;
-  /** Recognize URLs as links even without <...> */
-  readonly PERMISSIVE_URL_AUTO_LINKS: 0x0004;
-  /** Recognize e-mails as links even without <...> */
-  readonly PERMISSIVE_EMAIL_AUTO_LINKS: 0x0008;
-  /** Disable indented code blocks. (Only fenced code works) */
-  readonly NO_INDENTED_CODE_BLOCKS: 0x0010;
-  /** Disable raw HTML blocks. */
-  readonly NO_HTML_BLOCKS: 0x0020;
-  /** Disable raw HTML (inline). */
-  readonly NO_HTML_SPANS: 0x0040;
-  /** Enable tables extension. */
-  readonly TABLES: 0x0100;
-  /** Enable strikethrough extension. */
-  readonly STRIKETHROUGH: 0x0200;
-  /** Enable WWW autolinks (without proto; just 'www.') */
-  readonly PERMISSIVE_WWW_AUTOLINKS: 0x0400;
-  /** Enable task list extension. */
-  readonly TASK_LISTS: 0x0800;
-  /** Enable $ and $$ containing LaTeX equations. */
-  readonly LATEX_MATH_SPANS: 0x1000;
-  /** Enable wiki links extension. */
-  readonly WIKI_LINKS: 0x2000;
-  /** Enable underline extension (disables '_' for emphasis) */
-  readonly UNDERLINE: 0x4000;
-
-  /** Default flags */
-  readonly DEFAULT: 0x0001 | 0x0002 | 0x0004 | 0x0200 | 0x0100 | 0x0800;
-  // COLLAPSE_WHITESPACE
-  // PERMISSIVE_ATX_HEADERS
-  // PERMISSIVE_URL_AUTO_LINKS
-  // STRIKETHROUGH
-  // TABLES
-  // TASK_LISTS
-
-  /** No HTML */
-  readonly NO_HTML: 0x0020 | 0x0040; // NO_HTML_BLOCKS | NO_HTML_SPANS
-
-  /** Commonmark Comply */
-  readonly COMMONMARK: 0x0000;
-  /** Github Style */
-  readonly GITHUB: 0x0004 | 0x0100 | 0x0200 | 0x0800; // PERMISSIVE_URL_AUTO_LINKS | TABLES | STRIKETHROUGH | TASK_LISTS
-};
-```
-
-See [`markdown.d.ts`](markdown.d.ts)
+See the [API documentation](https://logue.dev/markdown-wasm/api/) for `ready()`, `parse()`, the options, and `ParseFlags`.
 
 ## Building from source
 
-Install latest emscripten to your environment.
-
 ```sh
-yarn install
-yarn build-wasm
-yarn build-bundle
+pnpm install
+pnpm run build      # library, into dist/
+pnpm run build:docs # demo and documentation, into docs/
 ```
+
+The compiled wasm binary is included in the repository. To rebuild it from the C source, install Emscripten and run `pnpm run build:wasm`. See [Building from Source](https://logue.dev/markdown-wasm/guide/building).
 
 ## Benchmarks
 
-The [`test/benchmark`](test/benchmark) directory contain a benchmark suite which you can
+The [`benchmark`](benchmark) directory contain a benchmark suite which you can
 run yourself. It tests a few popular markdown parser-renderers by parsing & rendering a bunch
 of different sample markdown files.
 
+To regenerate the benchmark CSV and SVG graphs from the repository root:
+
+```sh
+pnpm install
+pnpm benchmark
+pnpm benchmark:graph
+```
+
 ### Test Environments
 
-Core i7 13700K 4.75 GHz running on Windows 11 22H2, NodeJS v21.4.0
+MacBook Pro M5 running on macOS Tahoe 26.4.1, NodeJS v24.15.0
 
 | Name                                                      | Version |
 | --------------------------------------------------------- | ------- |
-| [commonmark](https://github.com/commonmark/commonmark.js) | 0.31.0  |
-| [markdown-it](https://github.com/markdown-it/markdown-it) | 14.0.0  |
-| [marked](https://github.com/markedjs/marked)              | 11.2.0  |
-| [micromark](https://github.com/micromark/micromark)       | 4.0.0   |
+| [commonmark](https://github.com/commonmark/commonmark.js) | 0.31.2  |
+| [markdown-it](https://github.com/markdown-it/markdown-it) | 15.0.0  |
+| [marked](https://github.com/markedjs/marked)              | 18.0.9  |
+| [micromark](https://github.com/micromark/micromark)       | 4.0.2   |
 | [remarkable](https://github.com/jonschlinkert/remarkable) | 2.0.1   |
 | [showdown](https://github.com/showdownjs/showdown)        | 2.1.0   |
 
@@ -203,7 +120,7 @@ Core i7 13700K 4.75 GHz running on Windows 11 22H2, NodeJS v21.4.0
 Ops/second represents how many times a library is able to parse markdown and render HTML
 during a second, on average across all sample files.
 
-![Average ops/second](test/benchmark/results/avg-ops-per-sec.svg)
+![Average ops/second](benchmark/results/avg-ops-per-sec.svg)
 
 ### Average throughput
 
@@ -211,16 +128,16 @@ Throughput is the average amount of markdown data processed during a second whil
 and rendering to HTML. The statistics does not include HTML generated but only bytes of markdown
 source text parsed.
 
-![Average throughput](test/benchmark/results/avg-throughput.svg)
+![Average throughput](benchmark/results/avg-throughput.svg)
 
 ### Min–max parse time
 
 This graph shows the spread between the fastest and slowest parse-and-render operations
 for each library. Lower numbers are better.
 
-![Min–max parse time](test/benchmark/results/minmax-parse-time.svg)
+![Min–max parse time](benchmark/results/minmax-parse-time.svg)
 
-See [`test/benchmark`](test/benchmark#readme) for more information.
+See [`benchmark`](benchmark#readme) for more information.
 
 ## See Also
 
@@ -230,6 +147,6 @@ See [`test/benchmark`](test/benchmark#readme) for more information.
 
 [LICENSE](LICENSE)
 
-Copyright (c)
-2019-2020 Rasmus Andersson <https://rsms.me/>
-2023-2024 Logue <https://logue.dev/>
+(c) 2019-2020 Rasmus Andersson <https://rsms.me/>
+
+(c) 2023-2026 Logue <https://logue.dev/>

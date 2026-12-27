@@ -1,0 +1,16 @@
+[
+  {
+    "type": "section-header",
+    "label": "はじめに"
+  },
+  "introduction",
+  "getting-started",
+  {
+    "type": "section-header",
+    "label": "ガイド"
+  },
+  "usage",
+  "syntax-highlighting",
+  "bundling",
+  "building"
+]

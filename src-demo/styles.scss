@@ -1,0 +1,222 @@
+/*
+  Global styles for the demo (Playground), based on the vue-codemirror6 demo:
+  IBM Plex, Carbon reset / type styles, and Carbon theme tokens
+  (white / g100, switched via `data-carbon-theme`).
+  Component styles ship inside the Carbon Web Components themselves.
+*/
+// Not `@use '@carbon/styles'`: that would add the CSS of every Carbon component.
+@use '@carbon/styles/scss/config' with (
+  $use-per-family-plex: true,
+  $use-akamai-cdn: true
+);
+@use '@carbon/styles/scss/fonts';
+@use '@carbon/styles/scss/grid';
+@use '@carbon/styles/scss/reset';
+@use '@carbon/styles/scss/components/notification/tokens' as notification;
+@use '@carbon/styles/scss/theme' as carbon-theme;
+@use '@carbon/styles/scss/themes' as carbon-themes;
+@use '@carbon/type';
+
+// Without these, notifications keep their light colors in the dark theme.
+@include carbon-theme.add-component-tokens(notification.$notification-tokens);
+
+:root {
+  --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', Menlo, 'DejaVu Sans Mono', monospace;
+  --pane-height: 32rem;
+
+  color-scheme: light;
+
+  @include carbon-theme.theme(carbon-themes.$white);
+}
+
+:root[data-carbon-theme='g100'] {
+  color-scheme: dark;
+
+  @include carbon-theme.theme(carbon-themes.$g100);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--cds-background);
+  color: var(--cds-text-primary);
+  font-family: var(--font-sans);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app-main {
+  flex: 1;
+  /* `cds-header` is fixed-positioned (48px high). */
+  padding-block: var(--cds-spacing-11) var(--cds-spacing-05);
+
+  .page-title {
+    @include type.type-style('heading-04');
+
+    margin-block-end: var(--cds-spacing-03);
+  }
+
+  :where(.lead, [slot='subtitle']) > code {
+    @include type.type-style('code-01');
+  }
+}
+
+/* Embedded in the documentation site (iframe): no header/footer, size to content. */
+:root[data-embedded] {
+  /* The iframe is resized to the content, so it never needs its own scroll bar. */
+  overflow-y: hidden;
+
+  body {
+    min-height: 0;
+  }
+
+  .app-main {
+    padding-block: 0 var(--cds-spacing-01);
+  }
+
+  /* The documentation page already has a title and an introduction. */
+  .intro {
+    display: none;
+  }
+}
+
+.header-global {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--cds-spacing-05);
+  block-size: 100%;
+}
+
+/* The global action renders as a ghost button, whose icon takes the link color. */
+#github-icon {
+  color: var(--cds-icon-primary);
+  fill: currentColor;
+}
+
+.pane-title {
+  @include type.type-style('heading-02');
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--cds-spacing-08);
+  margin-block-end: var(--cds-spacing-03);
+
+  cds-content-switcher {
+    inline-size: 12rem;
+  }
+}
+
+code-mirror {
+  display: block;
+  border: 1px solid var(--cds-border-subtle-01);
+}
+
+.app-main .status {
+  @include type.type-style('label-01');
+
+  margin-block-end: var(--cds-spacing-05);
+  color: var(--cds-text-secondary);
+}
+
+.app-footer {
+  padding: var(--cds-spacing-05);
+  border-block-start: 1px solid var(--cds-border-subtle-01);
+  background: var(--cds-layer-01);
+  color: var(--cds-text-secondary);
+
+  p {
+    @include type.type-style('label-01');
+  }
+
+  a {
+    color: var(--cds-link-primary);
+  }
+}
+
+/*
+  github-markdown-css picks its palette from `prefers-color-scheme`, which does not
+  follow the theme toggle, so its variables are mapped onto Carbon tokens.
+  `:root` raises the specificity above its own `.markdown-body` rules.
+*/
+:root .markdown-body {
+  box-sizing: border-box;
+  height: calc(var(--pane-height) + 2px);
+  padding: var(--cds-spacing-05);
+  overflow: auto;
+  border: 1px solid var(--cds-border-subtle-01);
+  color-scheme: inherit;
+
+  --fontStack-sansSerif: var(--font-sans);
+  --fontStack-monospace: var(--font-mono);
+  --fgColor-default: var(--cds-text-primary);
+  --fgColor-muted: var(--cds-text-secondary);
+  --fgColor-accent: var(--cds-link-primary);
+  --bgColor-default: var(--cds-background);
+  --bgColor-muted: var(--cds-layer-01);
+  --bgColor-neutral-muted: var(--cds-layer-accent-01);
+  --borderColor-default: var(--cds-border-subtle-01);
+  --borderColor-muted: var(--cds-border-subtle-01);
+  --borderColor-neutral-muted: var(--cds-border-subtle-01);
+  --focus-outlineColor: var(--cds-focus);
+
+  /* The global reset removes list markers. */
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  em {
+    font-style: italic;
+  }
+}
+
+/* highlight.js, using the same Carbon tokens as @c60/codemirror-theme */
+.hljs-keyword,
+.hljs-literal {
+  color: var(--cds-syntax-keyword);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: var(--cds-syntax-string);
+}
+
+.hljs-number {
+  color: var(--cds-syntax-number);
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-name {
+  color: var(--cds-syntax-function);
+}
+
+.hljs-attr,
+.hljs-built_in,
+.hljs-type {
+  color: var(--cds-syntax-type-name);
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-meta {
+  color: var(--cds-syntax-comment);
+}

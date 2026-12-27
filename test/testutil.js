@@ -1,7 +1,8 @@
-import { basename } from 'node:path';
+import path from 'node:path';
 import process from 'node:process';
 
-import { ready, parse } from '../src/index.js';
+// rslint-disable-next-line import/no-relative-parent-imports
+import { parse, ready } from '../src/index';
 
 await ready();
 
@@ -30,7 +31,12 @@ export function checkHTMLResult(
   if (typeof expectedOutputData === 'string') {
     expectedOutputData = Buffer.from(expectedOutputData, 'utf8');
   }
-  const actual = Buffer.from(parse(inputData, { bytes: true, ...options }));
+  const actual = Buffer.from(
+    parse(inputData, {
+      bytes: true,
+      ...options
+    })
+  );
   if (expectedOutputData.compare(actual) === 0) {
     log(`${name} OK`);
     return true;
@@ -49,35 +55,39 @@ export function exit() {
 }
 
 const _log = log;
+
 export { _log as log };
+
 const _logerr = logerr;
+
 export { _logerr as logerr };
 
-const logprefix = basename(process.argv[1]) + ':';
+const logprefix = `${path.basename(process.argv[1])}:`;
 
-function log() {
-  console.log.apply(console, [logprefix].concat([].slice.call(arguments)));
+function log(...args) {
+  console.log(logprefix, ...args);
 }
-function logerr() {
-  console.error.apply(console, [logprefix].concat([].slice.call(arguments)));
+function logerr(...args) {
+  console.error(logprefix, ...args);
 }
 
 const _inspectBuf = inspectBuf;
+
 export { _inspectBuf as inspectBuf };
 
 function inspectBuf(buf, otherbuf) {
   process.stderr.write(buf);
-  if (buf[buf.length - 1] !== 0x0a) {
+  if (buf.at(-1) !== 0x0a) {
     process.stderr.write('<no-ending-line-break>\n');
   }
   console.error(wave);
-  const styleReset = '\x1b[22;39m';
+  const styleReset = '\u{1B}[22;39m';
   const styleNone = s => s;
   const styleDiff = process.stderr.isTTY
-    ? s => '\x1b[1;33m' + s + styleReset
+    ? s => `\u{1B}[1;33m${s}${styleReset}`
     : styleNone;
   const styleErr = process.stderr.isTTY
-    ? s => '\x1b[1;31m' + s + styleReset
+    ? s => `\u{1B}[1;31m${s}${styleReset}`
     : styleNone;
 
   for (let i = 0; i < buf.length; i++) {
@@ -91,7 +101,7 @@ function inspectBuf(buf, otherbuf) {
       style = styleDiff;
     }
 
-    process.stderr.write(style(b.toString(16).padStart(2, '0')) + ' ');
+    process.stderr.write(`${style(b.toString(16).padStart(2, '0'))} `);
 
     if (b === 0x0a) {
       process.stderr.write('\n');
