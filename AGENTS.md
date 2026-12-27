@@ -89,6 +89,7 @@ commit the rebuilt files. `native/CMakeLists.txt` patches the generated loader a
 - `pnpm run preview:docs` - Preview the built documentation site
 - `pnpm run test` - Run tests
 - `pnpm run test:watch` - Watch mode for tests
+- `pnpm run test:package` - Install the built package into an empty project and check it
 - `pnpm run lint` - Lint and format all code (Rslint + Prettier)
 - `pnpm run clean` - Remove build artifacts
 - `pnpm run clean:hard` - Remove build artifacts and build caches
@@ -124,6 +125,7 @@ picture. The summary of what is **enforced at lint time** in this project:
 
 - **`types/`** — Type-only definitions:
   - `.d.ts`: Type aliases, interfaces, generic types (no values)
+  - `.ts` instead of `.d.ts` for types used by the public API: `.d.ts` files are not copied to `dist/`
   - `.ts`: Type definitions paired with default values or constants
 - **`interfaces/`** — Use only when:
   - Multiple inheritance levels needed

@@ -139,6 +139,22 @@ define.lib({
       }
     },
     {
+      // The `md2html` command.
+      format: 'esm',
+      output: {
+        cleanDistPath: false,
+        filename: {
+          js: 'md2html.js',
+          wasm: 'markdown.wasm'
+        }
+      },
+      source: {
+        entry: {
+          md2html: './bin/md2html.ts'
+        }
+      }
+    },
+    {
       // Compatibility-only browser build. npm consumers should prefer the ESM entry
       // above, which is the default package export and the primary distribution target.
       format: 'umd',

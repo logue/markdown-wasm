@@ -74,6 +74,9 @@ jobs:
       - name: Build 🔧
         run: pnpm run build
 
+      - name: Check the package 📦
+        run: pnpm run test:package
+
       - name: Pack (dry run) 📦
         if: inputs.dry-run
         run: |

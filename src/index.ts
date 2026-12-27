@@ -1,5 +1,5 @@
-import type { MarkdownModule } from '@/generated/markdown';
 import type { HeapData } from '@/types/HeapData';
+import type { MarkdownModule } from '@/types/MarkdownModule';
 import type { MarkdownOutput } from '@/types/MarkdownOutput';
 import type { ParseOptions } from '@/types/ParseOptions';
 
@@ -366,5 +366,5 @@ function werrCheck(): void {
   }
 }
 
-export { type MarkdownModule } from '@/generated/markdown';
+export { type MarkdownModule } from '@/types/MarkdownModule';
 export { ParseFlags } from '@/types/ParseFlags';

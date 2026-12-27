@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 
-import { readFile } from 'node:fs/promises';
-
 import { program } from 'commander';
 
 import {
@@ -10,17 +8,9 @@ import {
   // rslint-disable-next-line import/no-relative-parent-imports
 } from '../src/cli.ts';
 
-interface PackageJson {
-  version: string;
-}
-
-const pkg: PackageJson = JSON.parse(
-  await readFile(new URL('../package.json', import.meta.url), 'utf-8')
-);
-
 program
   .name('md2html')
-  .version(pkg.version)
+  .version(import.meta.env.APP_VERSION)
   .description('Convert markdown to HTML using WebAssembly');
 
 // Default command: convert markdown to HTML
