@@ -117,6 +117,44 @@ describe('XHTML Test', () => {
   });
 });
 
+/** The spec writes tab characters as `→` in its examples. */
+const restoreTabs = (text: string): string => text.replaceAll('→', '\t');
+
+/**
+ * Drop whitespace that does not affect rendering, as the CommonMark reference
+ * test runner does: line breaks around block tags and repeated whitespace.
+ * The content of `<pre>` is compared exactly.
+ */
+const normalizeHtml = (html: string): string =>
+  html
+    .split(/(<pre[\s>][\s\S]*?<\/pre>)/)
+    .map((part, index) =>
+      // Odd entries are the captured `<pre>` elements.
+      index % 2 === 1
+        ? part
+        : part
+            // Not `\s`, which would also match a non-breaking space.
+            .replace(/[ \t\r\n]+/g, ' ')
+            .replace(
+              / ?(<\/?(?:blockquote|h[1-6]|hr|li|ol|p|ul)(?: [^>]*)?>) ?/g,
+              '$1'
+            )
+            .trim()
+    )
+    .join('');
+
+describe('verbatimEntities', () => {
+  it('keeps entities as written by default', () => {
+    expect(parse('&copy; &auml;')).toBe('<p>&copy; &auml;</p>\n');
+  });
+
+  it('decodes entities when disabled', () => {
+    expect(parse('&copy; &auml;', { verbatimEntities: false })).toBe(
+      '<p>© ä</p>\n'
+    );
+  });
+});
+
 describe('Commonmark spec test', () => {
   const commonmarkTests = (
     spec as unknown as {
@@ -132,12 +170,16 @@ describe('Commonmark spec test', () => {
   for (const testCase of commonmarkTests) {
     describe(testCase.section, () => {
       it(`#${String(testCase.number)}`, () => {
-        expect(
-          parse(testCase.markdown, {
-            parseFlags: ParseFlags.DIALECT_COMMONMARK,
-            disableHeadlineAnchors: true
-          })
-        ).toBe(testCase.html);
+        const html = parse(restoreTabs(testCase.markdown), {
+          parseFlags: ParseFlags.DIALECT_COMMONMARK,
+          disableHeadlineAnchors: true,
+          // The spec expects entities to be decoded.
+          verbatimEntities: false
+        }) as string;
+
+        expect(normalizeHtml(html)).toBe(
+          normalizeHtml(restoreTabs(testCase.html))
+        );
       });
     });
   }
