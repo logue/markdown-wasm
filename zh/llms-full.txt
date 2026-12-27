@@ -1,0 +1,523 @@
+---
+url: /markdown-wasm/zh/guide/introduction.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# 简介
+
+**markdown-wasm** 用于将 Markdown 转换为 HTML。解析器是用 C 语言编写的 [md4c](https://github.com/mity/md4c),并编译为 WebAssembly。本包是 [rsms/markdown-wasm](https://github.com/rsms/markdown-wasm) 的分支,更新了 md4c 并提供 TypeScript 类型。
+
+## 功能
+
+- 支持 **CommonMark 语法**,以及表格、删除线、任务列表、自动链接、LaTeX 数学公式、Wiki 链接和下划线
+- 只需异步初始化一次,之后**同步解析**
+- 输入和输出均支持**字符串或字节**
+- **标题锚点**,可以关闭
+- 面向打包工具和 Node.js 的 **ESM 构建**,以及面向 `<script>` 标签的 **UMD 构建**
+
+## 限制
+
+- 输出不会经过清理。请参阅[不可信的输入](/markdown-wasm/zh/guide/usage.md#untrusted-input)。
+- 生成的 HTML 在某些地方与 CommonMark 参考输出不同,例如列表项内的换行和实体的写法。
+
+## 基准测试
+
+[`benchmark` 目录](https://github.com/logue/markdown-wasm/tree/master/benchmark)将 markdown-wasm 与 commonmark、markdown-it、marked、micromark、remarkable 和 showdown 进行了比较。
+
+## 下一步
+
+- [快速开始](/markdown-wasm/zh/guide/getting-started.md):安装并转换第一个文档。
+- [演练场](/markdown-wasm/zh/playground.md):在浏览器中试用。
+- [API](/markdown-wasm/zh/api.md):函数和选项。
+
+
+
+---
+url: /markdown-wasm/zh/guide/getting-started.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# 快速开始
+
+## 安装
+
+
+```sh [npm]
+npm install @logue/markdown-wasm
+```
+
+```sh [yarn]
+yarn add @logue/markdown-wasm
+```
+
+```sh [pnpm]
+pnpm add @logue/markdown-wasm
+```
+
+```sh [bun]
+bun add @logue/markdown-wasm
+```
+
+```sh [deno]
+deno add npm:@logue/markdown-wasm
+```
+
+```sh [vlt]
+vlt install @logue/markdown-wasm
+```
+
+
+## 转换 Markdown
+
+先等待一次 `ready()`,之后可以随意多次调用 `parse()`。
+
+```ts
+import { parse, ready } from '@logue/markdown-wasm';
+
+await ready();
+
+const html = parse('# Hello\n\nThis is *Markdown*.');
+```
+
+:::warning
+如果在 `ready()` 完成之前调用 `parse()`,会抛出错误。
+:::
+
+## Node.js
+
+同样的代码也可以在 Node.js 中运行。wasm 文件会从已安装的包中读取。
+
+```ts filename="convert.mjs"
+import { readFile, writeFile } from 'node:fs/promises';
+
+import { parse, ready } from '@logue/markdown-wasm';
+
+await ready();
+await writeFile('README.html', parse(await readFile('README.md', 'utf8')));
+```
+
+## 从 CDN 加载
+
+不使用打包工具时,可以从 jsDelivr 导入 ESM 文件:
+
+```html
+<script type="module">
+  import {
+    parse,
+    ready
+  } from 'https://cdn.jsdelivr.net/npm/@logue/markdown-wasm@1/dist/index.es.js';
+
+  await ready();
+  document.body.innerHTML = parse('# Hello');
+</script>
+```
+
+UMD 构建可以通过普通的 `<script>` 标签加载,并定义全局变量 `MarkdownWasm`:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@logue/markdown-wasm@1/dist/index.umd.js"></script>
+<script>
+  MarkdownWasm.ready().then(() => {
+    document.body.innerHTML = MarkdownWasm.parse('# Hello');
+  });
+</script>
+```
+
+两种构建都会从脚本所在的目录加载 `markdown.wasm`。如果自行托管,请把这些文件放在一起。
+
+## 包的导出
+
+| 导出 | 内容 |
+| - | - |
+| `@logue/markdown-wasm` | ESM 构建和类型定义 |
+| `@logue/markdown-wasm/umd` | UMD 构建 |
+| `@logue/markdown-wasm/markdown.wasm` | wasm 文件 |
+
+## 下一步
+
+- [使用方法](/markdown-wasm/zh/guide/usage.md):语法、输出格式和不可信的输入
+- [打包](/markdown-wasm/zh/guide/bundling.md):各打包工具的注意事项
+
+
+
+---
+url: /markdown-wasm/zh/guide/usage.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# 使用方法
+
+## 选择语法
+
+`parseFlags` 用于选择语法。省略时使用 `ParseFlags.DEFAULT`。
+
+```ts
+import { ParseFlags, parse, ready } from '@logue/markdown-wasm';
+
+await ready();
+
+parse(source, { parseFlags: ParseFlags.DIALECT_GITHUB });
+```
+
+标志是位值,可以用 `|` 组合,用 `& ~` 移除:
+
+```ts
+parse(source, {
+  parseFlags:
+    (ParseFlags.DEFAULT | ParseFlags.LATEX_MATH_SPANS) &
+    ~ParseFlags.PERMISSIVE_ATX_HEADERS
+});
+```
+
+所有标志请参阅 [ParseFlags](/markdown-wasm/zh/api/parse-flags.md)。
+
+## 标题锚点
+
+默认情况下,每个标题都带有锚点:
+
+```html
+<h2><a id="usage" class="anchor" aria-hidden="true" href="#usage"></a>Usage</h2>
+```
+
+ID 只由 ASCII 字母和数字组成。不含这些字符的标题(例如纯中文标题)的 ID 为空,文字相同的标题会得到相同的 ID。如果要自行生成 ID,请关闭锚点:
+
+```ts
+parse(source, { disableHeadlineAnchors: true });
+```
+
+## 换行与空元素
+
+空元素以 XHTML 形式输出,例如 `<br />`。如需 `<br>` 这样的 HTML 形式,请设置 `xhtml: false`。
+
+## 处理字节数据
+
+`parse()` 也接受 UTF-8 编码的 `Uint8Array`。设置 `bytes: true` 后返回值也是 `Uint8Array`。如果只是把结果写入文件或响应,可以省去解码。
+
+```ts
+const bytes = parse(source, { bytes: true });
+```
+
+:::warning
+返回的数组是 WebAssembly 内存的视图,下一次调用 `parse()` 时会被覆盖。如需继续使用,请用 `slice()` 复制。
+:::
+
+## 不可信的输入 \{#untrusted-input}
+
+默认情况下,Markdown 中的原始 HTML(包括 `<script>`)会原样输出。使用 `ParseFlags.NO_HTML` 可以将其转义:
+
+```ts
+parse(source, { parseFlags: ParseFlags.DEFAULT | ParseFlags.NO_HTML });
+```
+
+仅此还不能保证输出安全。默认的 `allowJSURIs: false` 会移除 `javascript:` 链接(包括用字符引用书写的链接),但不会移除图片地址和 `data:` 等其他协议。在显示他人提供的内容之前,请务必使用 [DOMPurify](https://github.com/cure53/DOMPurify) 等工具进行清理:
+
+```ts
+import DOMPurify from 'dompurify';
+
+element.innerHTML = DOMPurify.sanitize(parse(source));
+```
+
+
+
+---
+url: /markdown-wasm/zh/guide/syntax-highlighting.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# 语法高亮
+
+## 渲染后高亮
+
+围栏代码块带有 `language-*` 类,[highlight.js](https://highlightjs.org/) 等高亮工具可以识别:
+
+```ts
+import { parse, ready } from '@logue/markdown-wasm';
+import hljs from 'highlight.js/lib/common';
+
+await ready();
+element.innerHTML = parse(source);
+
+for (const block of element.querySelectorAll('pre code[class^="language-"]')) {
+  hljs.highlightElement(block);
+}
+```
+
+[演练场](/markdown-wasm/zh/playground.md)也使用这种方式。
+
+## `onCodeBlock` 选项
+
+`onCodeBlock` 会在解析过程中替换每个代码块的内容,因此在没有 DOM 的环境中也能使用。回调会收到语言名称(没有时为空字符串)和未转义的代码:
+
+```ts
+import { parse, ready } from '@logue/markdown-wasm';
+import hljs from 'highlight.js/lib/common';
+
+await ready();
+element.innerHTML = parse(source, {
+  onCodeBlock: (langname, body) =>
+    hljs.getLanguage(langname)
+      ? hljs.highlight(String(body), { language: langname }).value
+      : null
+});
+```
+
+返回 `null` 或空字符串时,会保留默认的转义输出。
+
+:::warning
+返回值会作为 HTML 直接插入 `<pre><code>`,不会经过转义。如果要自行返回 `body` 的内容,请先进行转义。
+:::
+
+
+
+---
+url: /markdown-wasm/zh/guide/bundling.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# 打包
+
+## wasm 文件的加载方式
+
+ESM 构建以如下方式引用该文件:
+
+```js
+new URL('markdown.wasm', import.meta.url);
+```
+
+Rspack、Rsbuild、webpack 5 以及 Vite 的生产构建都能识别这种写法,并将文件作为资源输出。不需要 loader 或插件。
+
+## Vite 开发服务器
+
+Vite 在开发时会预构建依赖,导致脚本与 wasm 文件的位置不一致。请将本包排除在预构建之外:
+
+```ts filename="vite.config.ts"
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  optimizeDeps: {
+    exclude: ['@logue/markdown-wasm']
+  }
+});
+```
+
+## 提供文件
+
+请以 `application/wasm` 类型提供 `.wasm` 文件。使用其他类型时,浏览器会显示警告,并改用较慢的加载方式。
+
+## 内容安全策略
+
+如果网站设置了内容安全策略(CSP),`script-src` 必须包含 `'wasm-unsafe-eval'`。
+
+
+
+---
+url: /markdown-wasm/zh/guide/building.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# 从源码构建
+
+## 准备
+
+需要 Node.js 和 pnpm。
+
+```sh
+git clone https://github.com/logue/markdown-wasm.git
+cd markdown-wasm
+pnpm install
+pnpm run build
+```
+
+编译好的 wasm 文件已提交到 `src/generated/`,因此修改 TypeScript 代码、演示或文档时不需要 Emscripten。
+
+## 重新构建 wasm 文件
+
+如需修改 `native/src/` 中的 C 代码,请安装 [Emscripten](https://emscripten.org/docs/getting_started/downloads.html)、CMake 和 Python 3,然后运行:
+
+```sh
+pnpm run build:wasm
+pnpm run build
+```
+
+该命令会将 `markdown.js` 和 `markdown.wasm` 输出到 `src/generated/`。请提交这两个文件。
+
+## 目录结构
+
+| 目录 | 内容 |
+| - | - |
+| `src/` | TypeScript 源码和测试 |
+| `native/` | C 源码和 CMake 配置 |
+| `src-demo/` | 演练场页面中的演示 |
+| `src-docs/` | 本文档 |
+| `theme/` | 文档主题 |
+| `benchmark/` | 与其他 Markdown 库的比较 |
+
+## 命令
+
+| 命令 | 说明 |
+| - | - |
+| `pnpm run dev` | 启动支持热更新的演示 |
+| `pnpm run dev:docs` | 启动文档服务器 |
+| `pnpm run test` | 运行测试 |
+| `pnpm run build` | 将库构建到 `dist/` |
+| `pnpm run build:docs` | 将演示和文档构建到 `docs/` |
+
+
+
+---
+url: /markdown-wasm/zh/api/index.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# API 概览
+
+## `ready()`
+
+```ts
+function ready(): Promise<MarkdownModule>;
+```
+
+加载并初始化 wasm 模块。请在调用 `parse()` 之前等待其完成。
+
+只需调用一次。每次调用都会创建新的 wasm 实例并替换之前的实例。返回值是底层模块,通常不需要使用。
+
+## `parse()`
+
+```ts
+function parse(
+  source: string | Uint8Array,
+  options?: Partial<ParseOptions>
+): Uint8Array | string | null | undefined;
+```
+
+将 Markdown 转换为 HTML。
+
+| 参数 | 类型 | 说明 |
+| - | - | - |
+| `source` | `string \| Uint8Array` | Markdown 源文本。使用 `Uint8Array` 时必须为 UTF-8 编码。 |
+| `options` | `Partial<ParseOptions>` | 请参阅[选项](/markdown-wasm/zh/api/options.md)。 |
+
+返回字符串;当 `bytes` 为 `true` 时返回 `Uint8Array`。如果模块尚未初始化或解析器报告错误,则会抛出异常。
+
+## `ParseFlags`
+
+用于 `parseFlags` 选项的常量。请参阅 [ParseFlags](/markdown-wasm/zh/api/parse-flags.md)。
+
+
+
+---
+url: /markdown-wasm/zh/api/options.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# 选项
+
+作为 [`parse()`](/markdown-wasm/zh/api.md#parse) 的第二个参数传入。所有选项均可省略。
+
+| 选项 | 类型 | 默认值 | 说明 |
+| - | - | - | - |
+| `parseFlags` | `number` | `ParseFlags.DEFAULT` | 要识别的语法。请参阅 [ParseFlags](/markdown-wasm/zh/api/parse-flags.md)。 |
+| `xhtml` | `boolean` | `true` | 将空元素输出为 `<br />` 而不是 `<br>`。 |
+| `verbatimEntities` | `boolean` | `true` | 保留 `&copy;` 等实体的原样。设为 `false` 时,除 HTML 必需的实体外,都会转换为对应的字符。 |
+| `disableHeadlineAnchors` | `boolean` | `false` | 不为标题添加锚点。 |
+| `allowJSURIs` | `boolean` | `false` | 保留 `javascript:` 链接。请参阅[不可信的输入](/markdown-wasm/zh/guide/usage.md#untrusted-input)。 |
+| `bytes` | `boolean` | `false` | 返回 `Uint8Array`,在下一次调用 `parse()` 之前有效。 |
+| `onCodeBlock` | `(langname, body) => string \| Uint8Array \| null` | `undefined` | 替换代码块的内容。请参阅[语法高亮](/markdown-wasm/zh/guide/syntax-highlighting.md)。 |
+| `debug` | `boolean` | `false` | 为调试保留,目前没有效果。 |
+
+
+
+---
+url: /markdown-wasm/zh/api/parse-flags.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# ParseFlags
+
+用 `|` 组合标志,并作为 `parseFlags` 传入。
+
+```ts
+import { ParseFlags, parse } from '@logue/markdown-wasm';
+
+parse(source, { parseFlags: ParseFlags.DEFAULT | ParseFlags.UNDERLINE });
+```
+
+## 标志
+
+| 标志 | `DEFAULT` | `DIALECT_GITHUB` | 说明 |
+| - | :-: | :-: | - |
+| `TABLES` | ✓ | ✓ | 表格 |
+| `STRIKETHROUGH` | ✓ | ✓ | 使用 `~` 或 `~~` 的删除线 |
+| `TASK_LISTS` | ✓ | ✓ | `- [x] 完成` 这样的任务列表 |
+| `COLLAPSE_WHITESPACE` | ✓ | | 将连续空白合并为一个空格 |
+| `PERMISSIVE_ATX_HEADERS` | ✓ | | 允许没有空格的标题,例如 `#标题` |
+| `PERMISSIVE_URL_AUTO_LINKS` | ✓ | ✓ | 自动链接 URL |
+| `PERMISSIVE_EMAIL_AUTO_LINKS` | | ✓ | 自动链接邮箱地址 |
+| `PERMISSIVE_WWW_AUTOLINKS` | | ✓ | 自动链接以 `www.` 开头的地址 |
+| `LATEX_MATH_SPANS` | | | `$…$` 和 `$$…$$`,输出为 `<x-equation>` 元素 |
+| `WIKI_LINKS` | | | `[[Page]]` 和 `[[Page\|Label]]`,输出为 `<x-wikilink>` 元素 |
+| `UNDERLINE` | | | `_text_` 变为下划线而不是强调 |
+| `NO_INDENTED_CODE_BLOCKS` | | | 不将缩进文本视为代码 |
+| `NO_HTML_BLOCKS` | | | 转义 HTML 块 |
+| `NO_HTML_SPANS` | | | 转义行内 HTML |
+
+:::info
+数学公式和 Wiki 链接会输出为自定义元素名的 HTML。需要在页面中自行提供脚本或样式才能显示。
+:::
+
+## 预设
+
+| 预设 | 说明 |
+| - | - |
+| `DEFAULT` | 省略 `parseFlags` 时使用 |
+| `DIALECT_GITHUB` | 接近 GitHub Flavored Markdown 的语法 |
+| `DIALECT_COMMONMARK` | 不含扩展的 CommonMark,值为 `0` |
+| `PERMISSIVE_AUTOLINKS` | 全部三个自动链接标志 |
+| `NO_HTML` | `NO_HTML_BLOCKS` 和 `NO_HTML_SPANS` |
+
+
+
+---
+url: /markdown-wasm/zh/playground.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# 演练场
+
+编辑左侧的 Markdown,输出会随输入更新。可以在预览和生成的 HTML 之间切换(演示界面为英文)。
+
+
+
+
+---
+url: /markdown-wasm/zh/index.md
+---
+
+> For AI agents: the complete documentation index is available at /markdown-wasm/zh/llms.txt, the full documentation bundle is available at /markdown-wasm/zh/llms-full.txt.
+
+# markdown-wasm
+
+用 WebAssembly 将 Markdown 转换为 HTML
+
+> 将 md4c 解析器编译为 WebAssembly,可在浏览器和 Node.js 中使用。
+
+[快速开始](/zh/guide/getting-started) | [演练场](/zh/playground) | [GitHub](https://github.com/logue/markdown-wasm)
+
+## Features
+
+- [⚡ **使用 C 语言实现**](/zh/guide/introduction): 基于 md4c,解析和 HTML 渲染都在 WebAssembly 中完成。
+- [🧩 **只有两个函数**](/zh/guide/getting-started): 先等待一次 ready(),之后即可同步调用 parse()。
+- [🎛️ **可选语法**](/zh/api/parse-flags): 通过标志位开关表格、任务列表、数学公式、Wiki 链接等扩展语法。
+- [📦 **支持打包工具**](/zh/guide/bundling): wasm 是独立文件,打包工具可以检测到它并作为资源输出。
+
+

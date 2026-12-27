@@ -1,0 +1,22 @@
+# markdown-wasm
+
+> Markdown parser and html generator implemented in WebAssembly
+
+## Guide
+
+- [Introduction](/markdown-wasm/guide/introduction.md): What markdown-wasm is, what it supports, and where its limits are.
+- [Getting Started](/markdown-wasm/guide/getting-started.md): Install markdown-wasm, convert Markdown to HTML, and load it from a CDN.
+- [Usage](/markdown-wasm/guide/usage.md): Choose the Markdown syntax, control the HTML output, work with bytes, and handle untrusted input.
+- [Syntax Highlighting](/markdown-wasm/guide/syntax-highlighting.md): Highlight code blocks in the generated HTML, after rendering or during parsing with the onCodeBlock option.
+- [Bundling](/markdown-wasm/guide/bundling.md): How bundlers pick up markdown.wasm, and how to serve it correctly.
+- [Building from Source](/markdown-wasm/guide/building.md): Set up the repository, build the library and documentation, and rebuild the wasm binary from C.
+
+## API
+
+- [API Overview](/markdown-wasm/api/index.md)
+- [Options](/markdown-wasm/api/options.md): Options accepted by parse(), with their types and defaults.
+- [ParseFlags](/markdown-wasm/api/parse-flags.md): Bit flags that select which Markdown syntax parse() recognizes.
+
+## Playground
+
+- [Playground](/markdown-wasm/playground.md): Live demo of markdown-wasm. Edit Markdown, switch parser flags, and see the generated HTML.

@@ -1,0 +1,22 @@
+# markdown-wasm
+
+> Markdown parser and html generator implemented in WebAssembly
+
+## ガイド
+
+- [はじめに](/markdown-wasm/ja/guide/introduction.md): markdown-wasm の概要、対応している構文、制限事項について説明します。
+- [はじめかた](/markdown-wasm/ja/guide/getting-started.md): markdown-wasm のインストール、Markdown から HTML への変換、CDN からの読み込み方法を説明します。
+- [使い方](/markdown-wasm/ja/guide/usage.md): Markdown の構文の選択、HTML 出力の調整、バイト列の扱い、信頼できない入力への対処を説明します。
+- [シンタックスハイライト](/markdown-wasm/ja/guide/syntax-highlighting.md): 生成された HTML のコードブロックを、変換後、または onCodeBlock オプションで解析中にハイライトする方法を説明します。
+- [バンドル](/markdown-wasm/ja/guide/bundling.md): バンドラーが markdown.wasm を取り込む仕組みと、正しく配信する方法を説明します。
+- [ソースからビルド](/markdown-wasm/ja/guide/building.md): リポジトリの準備、ライブラリとドキュメントのビルド、C のソースから wasm バイナリを再ビルドする手順を説明します。
+
+## API
+
+- [API の概要](/markdown-wasm/ja/api/index.md): markdown-wasm が公開している関数 ready() と parse() の説明です。
+- [オプション](/markdown-wasm/ja/api/options.md): parse() に渡せるオプションの型と初期値の一覧です。
+- [ParseFlags](/markdown-wasm/ja/api/parse-flags.md): parse() が認識する Markdown の構文を選ぶビットフラグです。
+
+## Playground
+
+- [Playground](/markdown-wasm/ja/playground.md): markdown-wasm のライブデモです。Markdown を編集し、パーサーフラグを切り替えて、生成される HTML を確認できます。

@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunk_logue_markdown_wasm=self.rspackChunk_logue_markdown_wasm||[]).push([["2g"],{IQ(){}}]);

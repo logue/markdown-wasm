@@ -1,0 +1,151 @@
+/*! LICENSE: k9.c46239cf8c.js.LICENSE.txt */
+"use strict";(self.rspackChunk_logue_markdown_wasm=self.rspackChunk_logue_markdown_wasm||[]).push([["k9"],{MF(t,e,s){var n,i,r;let o=((n={}).XS="xs",n.SM="sm",n.MD="md",n.LG="lg",n.XL="xl",n),a=((i={}).NONE="none",i.ASCENDING="ascending",i.DESCENDING="descending",i),c=((r={}).BI_STATES_FROM_ASCENDING="bi-states-from-ascending",r.BI_STATES_FROM_DESCENDING="bi-states-from-descending",r.TRI_STATES_FROM_ASCENDING="tri-states-from-ascending",r.TRI_STATES_FROM_DESCENDING="tri-states-from-descending",r);s.d(e,{},{L:o,O:{"bi-states-from-ascending":["ascending","descending"],"bi-states-from-descending":["descending","ascending"],"tri-states-from-ascending":["none","ascending","descending"],"tri-states-from-descending":["none","descending","ascending"]},_:a,f:c})},yu(t,e,s){s.N(e),s.d(e,{TABLE_SORT_CYCLE:()=>i.f,TABLE_SORT_CYCLES:()=>i.O,TABLE_SORT_DIRECTION:()=>i._,default:()=>f});var n=s.r("Cx"),i=s.r("MF"),r=s.r("Tv"),o=s.r("Hs"),a=s.r("U6"),c=s.r("ak"),l=s.r("rd"),d=s.r("TN"),u=s.r("kd"),h={elem:"svg",attrs:{xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 32 32",fill:"currentColor",width:32,height:32},content:[{elem:"path",attrs:{d:"M27.6 20.6 24 24.2 24 4 22 4 22 24.2 18.4 20.6 17 22 23 28 29 22z"}},{elem:"path",attrs:{d:"M9 4 3 10 4.4 11.4 8 7.8 8 28 10 28 10 7.8 13.6 11.4 15 10z"}}],name:"arrows--vertical",size:32},b={elem:"svg",attrs:{xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 32 32",fill:"currentColor",width:32,height:32},content:[{elem:"path",attrs:{d:"M24.59 16.59 17 24.17 17 4 15 4 15 24.17 7.41 16.59 6 18 16 28 26 18 24.59 16.59z"}}],name:"arrow--down",size:32};let p=class extends n.A(l.W){constructor(...t){super(...t),this._hasAILabel=!1,this.isExpandable=!1,this.isSelectable=!1,this.isSortable=!1,this.sortActive=!1}_handleClickSortButton(t){if(!t.target.matches(this.constructor.aiLabelItem)&&!t.target.matches(this.constructor.slugItem)){let t=this._getNextSort(),e={bubbles:!0,cancelable:!0,composed:!0,detail:{oldSortDirection:this.sortDirection,sortDirection:t}},s=this.constructor;this.dispatchEvent(new CustomEvent(s.eventBeforeSort,e))&&(this.sortActive=!0,this.sortDirection=t)}}_handleSlotChange(){this.requestUpdate()}_handleAILabelSlotChange({target:t}){let e=t.assignedNodes().filter(t=>void 0!==t.matches&&(t.matches(this.constructor.aiLabelItem)||t.matches(this.constructor.slugItem)));e.length>0&&(this._hasAILabel=!!e,e[0].setAttribute("size","mini")),this.requestUpdate()}_getNextSort(){let{sortCycle:t="tri-states-from-ascending",sortDirection:e}=this;if(!e)throw TypeError("Table sort direction is not defined. Likely that `_getNextSort()` is called with non-sorted table column, which should not happen in regular condition.");let s=this.constructor.TABLE_SORT_CYCLES[t],n=s.indexOf(e);if(n<0){if("none"===e)return s[0];throw RangeError(`The given sort state (${e}) is not found in the given table sort cycle: ${t}`)}return s[(n+1)%s.length]}connectedCallback(){this.hasAttribute("role")||this.setAttribute("role","columnheader"),super.connectedCallback()}updated(t){!this.isSortable||t.has("sortDirection")||this.sortDirection||(this.sortDirection="none"),this._hasAILabel?this.setAttribute("ai-label",""):this.removeAttribute("ai-label")}render(){let{sortDirection:t}=this,e=(0,u.H)({"cds--table-header-label":!0,"cds--table-header-label--slug":this._hasAILabel});if(t){let e="none"===t?r.A(h,{part:"sort-icon",class:"cds--table-sort__icon-unsorted"}):r.A(b,{part:"sort-icon",class:"cds--table-sort__icon"});return(0,l.q)`
+        <button
+          part="sort-button"
+          class="${"cds"}--table-sort"
+          title="${this.innerText}"
+          @click=${this._handleClickSortButton}>
+          <span class="${"cds"}--table-sort__flex">
+            <span part="label-text" class="${"cds"}--table-header-label"
+              ><slot @slotchange=${this._handleSlotChange}></slot
+            ></span>
+            ${e}
+            <slot
+              name="ai-label"
+              @slotchange="${this._handleAILabelSlotChange}"></slot>
+            <slot
+              name="slug"
+              @slotchange="${this._handleAILabelSlotChange}"></slot>
+          </span>
+        </button>
+      `}return(0,l.q)`<span part="label-text" class="${e}">
+      <slot></slot
+      ><slot
+        name="ai-label"
+        @slotchange="${this._handleAILabelSlotChange}"></slot>
+      <slot name="slug" @slotchange="${this._handleAILabelSlotChange}"></slot
+    ></span> `}static get slugItem(){return"cds-slug"}static get aiLabelItem(){return"cds-ai-label"}static get eventBeforeSort(){return"cds-table-header-cell-sort"}static{this.shadowRootOptions={...l.W.shadowRootOptions,delegatesFocus:!0}}static{this.styles=o.A}static{this.TABLE_SORT_CYCLES=i.O}};c.A([d.M({type:Boolean,reflect:!0,attribute:"expandable"})],p.prototype,"isExpandable",void 0),c.A([d.M({type:Boolean,reflect:!0,attribute:"is-selectable"})],p.prototype,"isSelectable",void 0),c.A([d.M({type:Boolean,reflect:!0,attribute:"is-sortable"})],p.prototype,"isSortable",void 0),c.A([d.M({type:Boolean,reflect:!0,attribute:"sort-active"})],p.prototype,"sortActive",void 0),c.A([d.M({reflect:!0,attribute:"sort-cycle"})],p.prototype,"sortCycle",void 0),c.A([d.M({reflect:!0,attribute:"sort-direction"})],p.prototype,"sortDirection",void 0);var f=p=c.A([a.Q("cds-table-header-cell")],p)},Tv(t,e,s){s.d(e,{A:()=>f});var n=s.r("S3"),i=s.r("sO");class r extends n.W{constructor(t){if(super(t),this.it=i.s,t.type!==n.O.CHILD)throw Error(this.constructor.directiveName+"() can only be used in child bindings")}render(t){if(t===i.s||null==t)return this._t=void 0,this.it=t;if(t===i.c)return t;if("string"!=typeof t)throw Error(this.constructor.directiveName+"() called with a non-string value");if(t===this.it)return this._t;this.it=t;let e=[t];return e.raw=e,this._t={_$litType$:this.constructor.resultType,strings:e,values:[]}}}r.directiveName="unsafeHTML",r.resultType=1,n.u(r);class o extends r{}o.directiveName="unsafeSVG",o.resultType=2;let a=n.u(o);function c(t,e){var s=Object.keys(t);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(t);e&&(n=n.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),s.push.apply(s,n)}return s}function l(t){for(var e=1;e<arguments.length;e++){var s=null!=arguments[e]?arguments[e]:{};e%2?c(Object(s),!0).forEach(function(e){var n,i,r;n=t,i=e,r=s[e],(i=function(t){var e=function(t,e){if("object"!=typeof t||null===t)return t;var s=t[Symbol.toPrimitive];if(void 0!==s){var n=s.call(t,e||"default");if("object"!=typeof n)return n;throw TypeError("@@toPrimitive must return a primitive value.")}return("string"===e?String:Number)(t)}(t,"string");return"symbol"==typeof e?e:String(e)}(i))in n?Object.defineProperty(n,i,{value:r,enumerable:!0,configurable:!0,writable:!0}):n[i]=r}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(s)):c(Object(s)).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(s,e))})}return t}function d(t,e){if(null==t)return{};var s,n,i=function(t,e){if(null==t)return{};var s,n,i={},r=Object.keys(t);for(n=0;n<r.length;n++)s=r[n],e.indexOf(s)>=0||(i[s]=t[s]);return i}(t,e);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(t);for(n=0;n<r.length;n++)s=r[n],!(e.indexOf(s)>=0)&&Object.prototype.propertyIsEnumerable.call(t,s)&&(i[s]=t[s])}return i}var u=["width","height","viewBox"],h=["tabindex"],b={focusable:"false",preserveAspectRatio:"xMidYMid meet"};function p(t){return Object.keys(t).reduce(function(e,s,n){var i="".concat(s,'="').concat(t[s],'"');return 0===n?i:e+" "+i},"")}function f(t,e={},s){if(s)return a(s);if(t){if("default"in t||"attrs"in t&&"content"in t)return((e={})=>a(function(t,e={}){let s="default"in t&&t.default?t.default:t;s.attrs||(s.attrs={});let n=function(){var t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},e=t.width,s=t.height,n=t.viewBox,i=void 0===n?"0 0 ".concat(e," ").concat(s):n,r=d(t,u),o=r.tabindex,a=d(r,h),c=l(l(l({},b),a),{},{width:e,height:s,viewBox:i});return c["aria-label"]||c["aria-labelledby"]||c.title?(c.role="img",null!=o&&(c.focusable="true",c.tabindex=o)):c["aria-hidden"]=!0,c}({...s.attrs,...e});return`<svg ${p(n)}>${(s.content||[]).map(t=>"string"==typeof t?t:function t(e){if("string"==typeof e)return e;let{elem:s="svg",attrs:n={},content:i=[]}=e,r=i.map(t).join("");return`<${s} ${p(n)}>${r}</${s}>`}(t)).join("")}</svg>`}(t,e)))(e);return t}return null}},Cx(t,e,s){s.d(e,{},{A:t=>class extends t{focus(){if(this.shadowRoot.delegatesFocus)super.focus();else{let t=this.shadowRoot.querySelector(`
+  a[href]:not(#start-sentinel, #end-sentinel), area[href], input:not([disabled]):not([tabindex='-1']),
+  button:not([disabled]):not([tabindex='-1']),select:not([disabled]):not([tabindex='-1']),
+  textarea:not([disabled]):not([tabindex='-1']),
+  iframe, object, embed, *[tabindex]:not([tabindex='-1']):not(#start-sentinel, #end-sentinel), *[contenteditable=true],
+  cds-accordion-item,
+  cds-actionable-notification-button,
+  cds-ai-label,
+  cds-button,
+  cds-breadcrumb-link,
+  cds-checkbox,
+  cds-code-snippet,
+  cds-combo-box,
+  cds-content-switcher-item,
+  cds-copy-button,
+  cds-table-header-row,
+  cds-table-row,
+  cds-table-toolbar-search,
+  cds-date-picker-input,
+  cds-dropdown,
+  cds-icon-button,
+  cds-input,
+  cds-link,
+  cds-number-input,
+  cds-modal,
+  cds-modal-close-button,
+  cds-modal-footer-button,
+  cds-multi-select,
+  cds-inline-notification,
+  cds-toast-notification,
+  cds-overflow-menu,
+  cds-overflow-menu-item,
+  cds-page-sizes-select,
+  cds-pages-select,
+  cds-progress-step,
+  cds-radio-button,
+  cds-search,
+  cds-slider,
+  cds-slider-input,
+  cds-structured-list,
+  cds-tab,
+  cds-filter-tag,
+  cds-textarea,
+  cds-text-input,
+  cds-card,
+  cds-clickable-tile,
+  cds-expandable-tile,
+  cds-radio-tile,
+  cds-selectable-tile,
+  cds-toggle,
+  cds-tooltip,
+  cds-tooltip-definition,
+  cds-tooltip-icon,
+  cds-header-menu,
+  cds-header-menu-button,
+  cds-header-menu-item,
+  cds-header-name,
+  cds-header-nav-item,
+  cds-side-nav-link,
+  cds-side-nav-menu,
+  cds-side-nav-menu-item,
+  cds-slug
+`)||this.querySelector(`
+  a[href]:not(#start-sentinel, #end-sentinel), area[href], input:not([disabled]):not([tabindex='-1']),
+  button:not([disabled]):not([tabindex='-1']),select:not([disabled]):not([tabindex='-1']),
+  textarea:not([disabled]):not([tabindex='-1']),
+  iframe, object, embed, *[tabindex]:not([tabindex='-1']):not(#start-sentinel, #end-sentinel), *[contenteditable=true],
+  cds-accordion-item,
+  cds-actionable-notification-button,
+  cds-ai-label,
+  cds-button,
+  cds-breadcrumb-link,
+  cds-checkbox,
+  cds-code-snippet,
+  cds-combo-box,
+  cds-content-switcher-item,
+  cds-copy-button,
+  cds-table-header-row,
+  cds-table-row,
+  cds-table-toolbar-search,
+  cds-date-picker-input,
+  cds-dropdown,
+  cds-icon-button,
+  cds-input,
+  cds-link,
+  cds-number-input,
+  cds-modal,
+  cds-modal-close-button,
+  cds-modal-footer-button,
+  cds-multi-select,
+  cds-inline-notification,
+  cds-toast-notification,
+  cds-overflow-menu,
+  cds-overflow-menu-item,
+  cds-page-sizes-select,
+  cds-pages-select,
+  cds-progress-step,
+  cds-radio-button,
+  cds-search,
+  cds-slider,
+  cds-slider-input,
+  cds-structured-list,
+  cds-tab,
+  cds-filter-tag,
+  cds-textarea,
+  cds-text-input,
+  cds-card,
+  cds-clickable-tile,
+  cds-expandable-tile,
+  cds-radio-tile,
+  cds-selectable-tile,
+  cds-toggle,
+  cds-tooltip,
+  cds-tooltip-definition,
+  cds-tooltip-icon,
+  cds-header-menu,
+  cds-header-menu-button,
+  cds-header-menu-item,
+  cds-header-name,
+  cds-header-nav-item,
+  cds-side-nav-link,
+  cds-side-nav-menu,
+  cds-side-nav-menu-item,
+  cds-slug
+`);t?t.focus():super.focus()}}}})},S3(t,e,s){s.d(e,{},{O:{ATTRIBUTE:1,CHILD:2,PROPERTY:3,BOOLEAN_ATTRIBUTE:4,EVENT:5,ELEMENT:6},W:class{constructor(t){}get _$AU(){return this._$AM._$AU}_$AT(t,e,s){this._$Ct=t,this._$AM=e,this._$Ci=s}_$AS(t,e){return this.update(t,e)}update(t,e){return this.render(...e)}},u:t=>(...e)=>({_$litDirective$:t,values:e})})},kd(t,e,s){s.d(e,{H:()=>r});var n=s.r("sO"),i=s.r("S3");let r=i.u(class extends i.W{constructor(t){if(super(t),t.type!==i.O.ATTRIBUTE||"class"!==t.name||t.strings?.length>2)throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.")}render(t){return" "+Object.keys(t).filter(e=>t[e]).join(" ")+" "}update(t,[e]){if(void 0===this.st){for(let s in this.st=new Set,void 0!==t.strings&&(this.nt=new Set(t.strings.join(" ").split(/\s/).filter(t=>""!==t))),e)e[s]&&!this.nt?.has(s)&&this.st.add(s);return this.render(e)}let s=t.element.classList;for(let t of this.st)t in e||(s.remove(t),this.st.delete(t));for(let t in e){let n=!!e[t];n===this.st.has(t)||this.nt?.has(t)||(n?(s.add(t),this.st.add(t)):(s.remove(t),this.st.delete(t)))}return n.c}})}}]);

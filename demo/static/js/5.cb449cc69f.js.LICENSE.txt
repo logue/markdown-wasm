@@ -1,0 +1,73 @@
+/**
+ * @license
+ * Copyright 2017 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+/**
+ * @license
+ * Copyright 2018 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+/**
+ * @license
+ * Copyright 2019 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+/**
+ * @license
+ * Copyright 2021 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+/**
+ * @license
+ * Copyright 2022 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+/**
+* @c60/codemirror-theme
+*
+* @description Fullerene (Carbon based) Theme for CodeMirror
+* @author Logue <logue@hotmail.co.jp>
+* @license MIT
+* @version 0.2.0
+* @see {@link https://github.com/logue/fullerene-codemirror}
+*/
+
+/**
+* @vue/reactivity v3.5.48
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/
+
+/**
+* @vue/runtime-core v3.5.48
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/
+
+/**
+* @vue/runtime-dom v3.5.48
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/
+
+/**
+* @vue/shared v3.5.48
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/
+
+/**
+* vue-codemirror6
+*
+* @description CodeMirror6 Component for Vue 3 and WebComponents.
+* @author Logue <logue@hotmail.co.jp>
+* @license MIT
+* @version 1.9.1
+* @see {@link https://github.com/logue/vue-codemirror6}
+*/

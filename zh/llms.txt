@@ -1,0 +1,22 @@
+# markdown-wasm
+
+> Markdown parser and html generator implemented in WebAssembly
+
+## 指南
+
+- [简介](/markdown-wasm/zh/guide/introduction.md): 介绍 markdown-wasm 是什么、支持哪些语法以及有哪些限制。
+- [快速开始](/markdown-wasm/zh/guide/getting-started.md): 安装 markdown-wasm、将 Markdown 转换为 HTML,以及从 CDN 加载的方法。
+- [使用方法](/markdown-wasm/zh/guide/usage.md): 选择 Markdown 语法、控制 HTML 输出、处理字节数据以及不可信的输入。
+- [语法高亮](/markdown-wasm/zh/guide/syntax-highlighting.md): 在渲染后,或通过 onCodeBlock 选项在解析过程中,为生成的 HTML 中的代码块添加高亮。
+- [打包](/markdown-wasm/zh/guide/bundling.md): 打包工具如何处理 markdown.wasm,以及如何正确提供该文件。
+- [从源码构建](/markdown-wasm/zh/guide/building.md): 准备仓库、构建库和文档,以及从 C 源码重新构建 wasm 文件的步骤。
+
+## API
+
+- [API 概览](/markdown-wasm/zh/api/index.md): markdown-wasm 导出的函数 ready() 和 parse() 的说明。
+- [选项](/markdown-wasm/zh/api/options.md): parse() 接受的选项及其类型和默认值。
+- [ParseFlags](/markdown-wasm/zh/api/parse-flags.md): 用于选择 parse() 识别哪些 Markdown 语法的位标志。
+
+## 演练场
+
+- [演练场](/markdown-wasm/zh/playground.md): markdown-wasm 在线演示:编辑 Markdown、切换解析标志,并查看生成的 HTML。

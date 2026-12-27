@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Markdown parser and HTML renderer in WebAssembly"
+    />
+    <meta name="author" content="Masashi Yoshikawa" />
+    <meta property="og:title" content="markdown-wasm demo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://logue.dev/markdown-wasm/" />
+    <meta property="og:site_name" content="Logue's Lab" />
+    <meta
+      property="og:description"
+      content="Markdown parser and HTML renderer in WebAssembly"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@logue256" />
+    <title>markdown-wasm demo</title>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-2Y2FW3QEG4"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(...args) {
+        dataLayer.push(args);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-2Y2FW3QEG4');
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.9.0/github-markdown.min.css"
+      integrity="sha512-Ouq1+UcR9ENXndFyd/YA9i+ETLJmX3WoaMBF/nDzdqJbipKGL/SAbkO+qjDoxfD/dhZs4ZqgR9vXkolrK77xmQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  <script defer src="./static/js/5.cb449cc69f.js"></script><script defer src="./static/js/index.dac1447be6.js"></script><link href="./static/css/index.3b33d031e6.css" rel="stylesheet"></head>
+
+  <body>
+    <cds-header id="site-header" aria-label="markdown-wasm demo">
+      <cds-header-name href="https://logue.dev/markdown-wasm/" prefix="">
+        markdown-wasm demo
+      </cds-header-name>
+      <div class="header-global">
+        <cds-toggle
+          id="theme-toggle"
+          hidelabel
+          label-a="Dark"
+          label-b="Light"
+          label-text="Dark mode"
+          size="sm"
+        ></cds-toggle>
+        <cds-header-global-action
+          id="github"
+          tooltip-text="GitHub"
+          tooltip-alignment="right"
+          aria-label="GitHub"
+        >
+          <cds-icon id="github-icon" slot="icon"></cds-icon>
+        </cds-header-global-action>
+      </div>
+    </cds-header>
+
+    <main class="app-main">
+      <cds-grid id="page-grid" with-row-gap>
+        <cds-column class="intro" sm="4" md="8" lg="16">
+          <h1 class="page-title">Markdown to HTML</h1>
+          <p class="lead">
+            Edit the Markdown source. It is converted by <code>parse()</code> on
+            every change.
+          </p>
+        </cds-column>
+
+        <cds-column sm="4" md="8" lg="4">
+          <cds-select id="preset" label-text="Preset" value="DEFAULT">
+            <cds-select-item value="DEFAULT">DEFAULT</cds-select-item>
+            <cds-select-item value="DIALECT_GITHUB">
+              DIALECT_GITHUB
+            </cds-select-item>
+            <cds-select-item value="DIALECT_COMMONMARK">
+              DIALECT_COMMONMARK
+            </cds-select-item>
+          </cds-select>
+        </cds-column>
+        <cds-column sm="4" md="8" lg="12">
+          <cds-checkbox-group
+            legend-text="Output options"
+            orientation="horizontal"
+          >
+            <cds-checkbox id="xhtml" checked label-text="XHTML"></cds-checkbox>
+            <cds-checkbox
+              id="anchors"
+              checked
+              label-text="Heading anchors"
+            ></cds-checkbox>
+            <cds-checkbox
+              id="entities"
+              checked
+              label-text="Keep entities"
+            ></cds-checkbox>
+          </cds-checkbox-group>
+        </cds-column>
+        <cds-column sm="4" md="8" lg="16">
+          <cds-accordion>
+            <cds-accordion-item title="Parser flags">
+              <cds-grid id="flags" with-row-gap></cds-grid>
+            </cds-accordion-item>
+          </cds-accordion>
+        </cds-column>
+
+        <cds-column sm="4" md="4" lg="8">
+          <div class="pane-header">
+            <h2 class="pane-title">Markdown</h2>
+          </div>
+          <code-mirror id="markdown-input"></code-mirror>
+        </cds-column>
+        <cds-column sm="4" md="4" lg="8">
+          <div class="pane-header">
+            <h2 class="pane-title">Output</h2>
+            <cds-content-switcher id="view" size="sm" value="preview">
+              <cds-content-switcher-item value="preview">
+                Preview
+              </cds-content-switcher-item>
+              <cds-content-switcher-item value="html">
+                HTML
+              </cds-content-switcher-item>
+            </cds-content-switcher>
+          </div>
+          <article id="preview" class="markdown-body" tabindex="0"></article>
+          <code-mirror id="html-output" hidden></code-mirror>
+        </cds-column>
+
+        <cds-column sm="4" md="8" lg="16">
+          <p id="status" class="status" role="status">Loading markdown.wasm…</p>
+          <cds-inline-notification
+            title="Raw HTML is disabled"
+            hide-close-button
+            kind="info"
+            low-contrast
+          >
+            <span slot="subtitle">
+              This demo always sets <code>ParseFlags.NO_HTML</code>. Code blocks
+              in the preview are highlighted by highlight.js.
+            </span>
+          </cds-inline-notification>
+        </cds-column>
+      </cds-grid>
+    </main>
+
+    <footer id="site-footer" class="app-footer">
+      <p>
+        &copy; 2019-2020 Rasmus Andersson, 2023-2026
+        <a href="https://logue.dev/">Logue</a>. Licensed under the
+        <a href="https://opensource.org/license/mit">MIT License</a>.
+      </p>
+    </footer>
+  </body>
+</html>
