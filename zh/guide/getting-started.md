@@ -68,7 +68,7 @@ await writeFile('README.html', parse(await readFile('README.md', 'utf8')));
   import {
     parse,
     ready
-  } from 'https://cdn.jsdelivr.net/npm/@logue/markdown-wasm@1/dist/index.es.js';
+  } from 'https://cdn.jsdelivr.net/npm/@logue/markdown-wasm@2/dist/index.es.js';
 
   await ready();
   document.body.innerHTML = parse('# Hello');
@@ -78,7 +78,7 @@ await writeFile('README.html', parse(await readFile('README.md', 'utf8')));
 UMD 构建可以通过普通的 `<script>` 标签加载,并定义全局变量 `MarkdownWasm`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@logue/markdown-wasm@1/dist/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@logue/markdown-wasm@2/dist/index.umd.js"></script>
 <script>
   MarkdownWasm.ready().then(() => {
     document.body.innerHTML = MarkdownWasm.parse('# Hello');
