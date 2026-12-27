@@ -2,12 +2,19 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@logue/markdown-wasm",
   "version": "1.7.1",
-  "private": true,
   "description": "Markdown parser and html generator implemented in WebAssembly",
-  "keywords": [],
+  "keywords": [
+    "commonmark",
+    "html",
+    "markdown",
+    "md4c",
+    "parser",
+    "wasm",
+    "webassembly"
+  ],
   "homepage": "https://github.com/logue/markdown-wasm",
   "bugs": {
-    "url": "https://github.com/logue/rstack-library-starter/issues"
+    "url": "https://github.com/logue/markdown-wasm/issues"
   },
   "repository": {
     "type": "git",
@@ -35,8 +42,10 @@
       "import": "./dist/markdown.wasm",
       "default": "./dist/markdown.wasm"
     },
-    "./mf-manifest.json": "./dist/mf-manifest.json",
     "./package.json": "./package.json"
+  },
+  "bin": {
+    "md2html": "./dist/md2html.js"
   },
   "files": [
     "dist/**/*",
@@ -59,6 +68,7 @@
     "preview:docs": "rs doc preview",
     "test": "rs test",
     "test:watch": "rs test --watch",
+    "test:package": "node scripts/check-package.mjs",
     "clean": "rimraf dist docs src-docs/public/demo",
     "clean:hard": "rimraf dist docs src-docs/public/demo native/build .rstack/cache node_modules/.tmp node_modules/.cache",
     "version": "auto-changelog -p && git add CHANGELOG.md",
@@ -111,6 +121,9 @@
     "vue-codemirror6": "^1.9.1"
   },
   "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "preferUnplugged": [
     "markdown-wasm"
   ]

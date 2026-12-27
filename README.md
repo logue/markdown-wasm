@@ -71,7 +71,7 @@ Convert input.md to output.html.
 
 ```shell
 md2html input.md -o output.html
-cat input.md | md2html > output.html Convert input.md to output.html.
+cat input.md | md2html > output.html
 ```
 
 ## API

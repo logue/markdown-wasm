@@ -1,0 +1,52 @@
+name: Test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ✔
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm 📦
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: Install Node.js ⚡️
+        uses: actions/setup-node@v7
+        with:
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+          node-version: 26
+
+      - name: Install dependencies 🧩
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Lint 🔍
+        run: |
+          pnpm exec rs lint .
+          pnpm exec rs fmt --check .
+
+      - name: Test 🧪
+        run: pnpm run test
+
+      - name: Build 🔧
+        run: pnpm run build
+
+      - name: Check the package 📦
+        run: pnpm run test:package
