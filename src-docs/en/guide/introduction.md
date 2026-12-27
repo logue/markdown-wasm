@@ -21,7 +21,7 @@ description: What markdown-wasm is, what it supports, and where its limits are.
 
 ## Benchmarks
 
-The [`benchmark` directory](https://github.com/logue/markdown-wasm/tree/next/benchmark) compares markdown-wasm with commonmark, markdown-it, marked, micromark, remarkable, and showdown.
+The [`benchmark` directory](https://github.com/logue/markdown-wasm/tree/master/benchmark) compares markdown-wasm with commonmark, markdown-it, marked, micromark, remarkable, and showdown.
 
 ## Next steps
 

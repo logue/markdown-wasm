@@ -21,7 +21,7 @@ description: markdown-wasm の概要、対応している構文、制限事項�
 
 ## ベンチマーク
 
-[`benchmark` ディレクトリ](https://github.com/logue/markdown-wasm/tree/next/benchmark)で、commonmark、markdown-it、marked、micromark、remarkable、showdown と比較しています。
+[`benchmark` ディレクトリ](https://github.com/logue/markdown-wasm/tree/master/benchmark)で、commonmark、markdown-it、marked、micromark、remarkable、showdown と比較しています。
 
 ## 次のステップ
 

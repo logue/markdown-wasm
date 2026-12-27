@@ -5,7 +5,7 @@ on:
   push:
     branches: [master]
   pull_request:
-    branches: [master, next]
+    branches: [master]
 
 permissions:
   contents: read
