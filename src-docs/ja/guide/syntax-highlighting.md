@@ -1,5 +1,5 @@
 ---
-description: 生成された HTML のコードブロックをハイライトする方法と、onCodeBlock オプションの現状について説明します。
+description: 生成された HTML のコードブロックを、変換後、または onCodeBlock オプションで解析中にハイライトする方法を説明します。
 ---
 
 # シンタックスハイライト
@@ -24,6 +24,23 @@ for (const block of element.querySelectorAll('pre code[class^="language-"]')) {
 
 ## `onCodeBlock` オプション
 
+`onCodeBlock` は、解析中に各コードブロックの中身を置き換えます。そのため、DOM がない環境でも使えます。コールバックには、言語名(ない場合は空文字列)と、エスケープ前のコードが渡されます。
+
+```ts
+import { parse, ready } from '@logue/markdown-wasm';
+import hljs from 'highlight.js/lib/common';
+
+await ready();
+element.innerHTML = parse(source, {
+  onCodeBlock: (langname, body) =>
+    hljs.getLanguage(langname)
+      ? hljs.highlight(String(body), { language: langname }).value
+      : null
+});
+```
+
+`null` または空文字列を返すと、通常どおりエスケープされたコードが出力されます。
+
 :::warning
-`onCodeBlock` は、解析中に各コードブロックの中身を置き換えるためのオプションです。しかし現在のバージョンでは、最初のフェンス付きブロックで空文字列が渡され、戻り値は元のコードの後ろに追加され、インラインコードが出力から消えることがあります。修正されるまでは使わないでください。
+戻り値は、エスケープされずに HTML として `<pre><code>` の中に挿入されます。`body` の内容を自分で返す場合は、エスケープしてください。
 :::

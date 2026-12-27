@@ -14,5 +14,5 @@ description: parse() 接受的选项及其类型和默认值。
 | `disableHeadlineAnchors` | `boolean`                                          | `false`              | 不为标题添加锚点。                                                                      |
 | `allowJSURIs`            | `boolean`                                          | `false`              | 保留 `javascript:` 链接。请参阅[不可信的输入](../guide/usage#untrusted-input)。         |
 | `bytes`                  | `boolean`                                          | `false`              | 返回 `Uint8Array`,在下一次调用 `parse()` 之前有效。                                     |
-| `onCodeBlock`            | `(langname, body) => string \| Uint8Array \| null` | `undefined`          | 代码块回调。目前无法正常工作。请参阅[语法高亮](../guide/syntax-highlighting)。          |
+| `onCodeBlock`            | `(langname, body) => string \| Uint8Array \| null` | `undefined`          | 替换代码块的内容。请参阅[语法高亮](../guide/syntax-highlighting)。                      |
 | `debug`                  | `boolean`                                          | `false`              | 为调试保留,目前没有效果。                                                               |

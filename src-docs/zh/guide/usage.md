@@ -66,7 +66,7 @@ const bytes = parse(source, { bytes: true });
 parse(source, { parseFlags: ParseFlags.DEFAULT | ParseFlags.NO_HTML });
 ```
 
-仅此还不能保证输出安全。默认的 `allowJSURIs: false` 会移除普通的 `javascript:` 链接,但不会移除图片地址、`data:` 等其他协议,以及用字符引用隐藏的 URL。在显示他人提供的内容之前,请务必使用 [DOMPurify](https://github.com/cure53/DOMPurify) 等工具进行清理:
+仅此还不能保证输出安全。默认的 `allowJSURIs: false` 会移除 `javascript:` 链接(包括用字符引用书写的链接),但不会移除图片地址和 `data:` 等其他协议。在显示他人提供的内容之前,请务必使用 [DOMPurify](https://github.com/cure53/DOMPurify) 等工具进行清理:
 
 ```ts
 import DOMPurify from 'dompurify';

@@ -18,7 +18,6 @@ description: 介绍 markdown-wasm 是什么、支持哪些语法以及有哪些�
 
 - 输出不会经过清理。请参阅[不可信的输入](./usage#untrusted-input)。
 - 生成的 HTML 在某些地方与 CommonMark 参考输出不同,例如列表项内的换行和实体的写法。
-- `onCodeBlock` 选项目前无法正常工作。请参阅[语法高亮](./syntax-highlighting)。
 
 ## 基准测试
 

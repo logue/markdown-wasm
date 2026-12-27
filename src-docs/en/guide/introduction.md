@@ -18,7 +18,6 @@ description: What markdown-wasm is, what it supports, and where its limits are.
 
 - The output is not sanitized. See [Untrusted input](./usage#untrusted-input).
 - The generated HTML differs from the CommonMark reference output in places, such as line breaks inside list items and how entities are written.
-- The `onCodeBlock` option does not work correctly at the moment. See [Syntax highlighting](./syntax-highlighting).
 
 ## Benchmarks
 

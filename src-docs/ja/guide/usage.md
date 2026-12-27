@@ -66,7 +66,7 @@ const bytes = parse(source, { bytes: true });
 parse(source, { parseFlags: ParseFlags.DEFAULT | ParseFlags.NO_HTML });
 ```
 
-ただし、これだけでは安全な出力になりません。初期設定の `allowJSURIs: false` は単純な `javascript:` リンクを取り除きますが、画像の URL、`data:` などの他のスキーム、文字参照で隠された URL は取り除きません。他人が書いた入力を表示する前に、必ず [DOMPurify](https://github.com/cure53/DOMPurify) などのサニタイザーを通してください。
+ただし、これだけでは安全な出力になりません。初期設定の `allowJSURIs: false` は、文字参照で書かれたものも含めて `javascript:` リンクを取り除きますが、画像の URL や `data:` などの他のスキームは取り除きません。他人が書いた入力を表示する前に、必ず [DOMPurify](https://github.com/cure53/DOMPurify) などのサニタイザーを通してください。
 
 ```ts
 import DOMPurify from 'dompurify';
