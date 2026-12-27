@@ -141,6 +141,10 @@ define.lib({
     {
       // The `md2html` command.
       format: 'esm',
+      banner: {
+        // Only works on the first line, so it cannot come from the source file.
+        js: `#!/usr/bin/env node\n${bannerText}`
+      },
       output: {
         cleanDistPath: false,
         filename: {
