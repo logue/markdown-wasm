@@ -98,20 +98,21 @@ To regenerate the benchmark CSV and SVG graphs from the repository root:
 
 ```sh
 pnpm install
+pnpm run build
 pnpm benchmark
 pnpm benchmark:graph
 ```
 
 ### Test Environments
 
-MacBook Pro M5 running on macOS Tahoe 26.4.1, NodeJS v24.15.0
+MacBook Pro M5 running on macOS 27.3.1, NodeJS v26.15.1. Each result is the faster of two runs.
 
 | Name                                                      | Version |
 | --------------------------------------------------------- | ------- |
 | [commonmark](https://github.com/commonmark/commonmark.js) | 0.31.2  |
-| [markdown-it](https://github.com/markdown-it/markdown-it) | 15.0.0  |
-| [marked](https://github.com/markedjs/marked)              | 18.0.9  |
-| [micromark](https://github.com/micromark/micromark)       | 4.0.2   |
+| [markdown-it](https://github.com/markdown-it/markdown-it) | 15.2.1  |
+| [marked](https://github.com/markedjs/marked)              | 18.4.4  |
+| [micromark](https://github.com/micromark/micromark)       | 4.0.3   |
 | [remarkable](https://github.com/jonschlinkert/remarkable) | 2.0.1   |
 
 ### Average ops/second

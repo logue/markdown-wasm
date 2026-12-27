@@ -4,16 +4,15 @@ import path from 'node:path';
 import process from 'node:process';
 import { TextDecoder } from 'node:util';
 
+// Resolves to the build output, which may not exist when linting.
+// rslint-disable-next-line import/no-unresolved
+import { ParseFlags, parse, ready } from '@logue/markdown-wasm';
 import Benchmark from 'benchmark';
 import { HtmlRenderer, Parser } from 'commonmark';
 import MarkdownIt from 'markdown-it';
 import { parse as markdParse } from 'marked';
 import { micromark } from 'micromark';
 import { Remarkable } from 'remarkable';
-
-// `@/` points at the build output here, which may not exist when linting.
-// rslint-disable-next-line import/no-unresolved
-import { ParseFlags, parse, ready } from '@/index';
 
 /** setup markdownit */
 const markdownit = new MarkdownIt('commonmark');
@@ -60,7 +59,8 @@ if (inputStat.isDirectory()) {
   // run tests on all files in a directory or a single file
   for (const fn of dir) {
     const entryStat = await stat(fn);
-    if (!entryStat.isFile()) {
+    // Skip files such as `.DS_Store`.
+    if (!entryStat.isFile() || path.extname(fn) !== '.md') {
       continue;
     }
     await benchmarkFile(fn);
@@ -82,18 +82,26 @@ function csv(values: string[]): string {
 }
 
 /**
- * Benchmark
+ * Benchmark. Resolves when every library has been measured, so that files are
+ * measured one after another.
  *
  * @param benchfile
  */
-async function benchmarkFile(benchfile: string) {
+async function benchmarkFile(benchfile: string): Promise<void> {
   const contentsBuffer: Uint8Array = await readFile(benchfile);
   const contents: string = decoder.decode(contentsBuffer);
 
   // let csvLinePrefix = `${benchfile.replace(/,/g, "\\,")},${
   //   contentsBuffer.length
   // },`;
-  const bench = new Benchmark.Suite({
+  const { promise, resolve, reject } = Promise.withResolvers<undefined>();
+  new Benchmark.Suite({
+    onComplete() {
+      resolve(undefined);
+    },
+    onError(ev: Benchmark.Event) {
+      reject(new Error(`${benchfile}: ${String(ev.target)}`));
+    },
     onCycle(ev: Benchmark.Event) {
       const b = ev.target;
       if (!b) {
@@ -102,7 +110,7 @@ async function benchmarkFile(benchfile: string) {
       const csvLine = csv([
         b.name,
         benchfile,
-        b.hz,
+        String(b.hz),
         contentsBuffer.length.toString()
       ]);
       console.log(csvLine);
@@ -125,7 +133,7 @@ async function benchmarkFile(benchfile: string) {
       async: true
     });
 
-  return bench;
+  await promise;
 }
 
 /**

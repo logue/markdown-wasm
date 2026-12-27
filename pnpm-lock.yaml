@@ -195,6 +195,7 @@ snapshots:
 
 	"projects": {
 		".": {
+			"name": "@logue/markdown-wasm",
 			"dependencies": {
 				"commander": {
 					"specifier": "^15.1.0",
@@ -367,6 +368,7 @@ snapshots:
 
 		"benchmark": {
 			"devDependencies": {
+				"@logue/markdown-wasm": "workspace:*",
 				"benchmark": {
 					"specifier": "^2.1.4",
 					"version": "2.1.4",

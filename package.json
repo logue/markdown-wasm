@@ -69,6 +69,8 @@
     "test": "rs test",
     "test:watch": "rs test --watch",
     "test:package": "node scripts/check-package.mjs",
+    "benchmark": "pnpm --dir benchmark run bench",
+    "benchmark:graph": "pnpm --dir benchmark run graph",
     "clean": "rimraf dist docs src-docs/public/demo",
     "clean:hard": "rimraf dist docs src-docs/public/demo native/build .rstack/cache node_modules/.tmp node_modules/.cache",
     "version": "auto-changelog -p && git add CHANGELOG.md",
