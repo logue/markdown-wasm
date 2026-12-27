@@ -65,7 +65,7 @@ typedef int32_t i32;
 // these should be in sync with "OutputFlags" in md.js
 typedef enum OutputFlags
 {
-    OutputFlagDebug = 1 << 1,
+    OutputFlagDebug = 1 << 0,
     OutputFlagVerbatimEntites = 1 << 1,
     OutputFlagSkipUtf8Bom = 1 << 2,
     OutputFlagXHtml = 1 << 3,

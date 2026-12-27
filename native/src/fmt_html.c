@@ -25,7 +25,6 @@
 
 #include <stdio.h>
 #include <ctype.h>
-#include <strings.h>
 
 #include "common.h"
 #include "fmt_html.h"
@@ -203,12 +202,52 @@ render_utf8_codepoint(FmtHTML *r, unsigned codepoint,
         fn_append(r, utf8_replacement_char, 3);
 }
 
+/* Decode an entity into at most two codepoints. Returns their count, or 0 if
+ * the entity is unknown. */
+static int
+decode_entity(const MD_CHAR *text, MD_SIZE size, unsigned codepoints[2])
+{
+    if (size > 3 && text[1] == '#')
+    {
+        unsigned codepoint = 0;
+        MD_SIZE i;
+
+        if (text[2] == 'x' || text[2] == 'X')
+        {
+            /* Hexadecimal entity (e.g. "&#x1234abcd;")). */
+            for (i = 3; i < size - 1; i++)
+                codepoint = 16 * codepoint + hex_val(text[i]);
+        }
+        else
+        {
+            /* Decimal entity (e.g. "&1234;") */
+            for (i = 2; i < size - 1; i++)
+                codepoint = 10 * codepoint + (text[i] - '0');
+        }
+
+        codepoints[0] = codepoint;
+        return 1;
+    }
+
+    /* Named entity (e.g. "&nbsp;"). */
+    const ENTITY *ent = entity_lookup(text, size);
+    if (ent == NULL)
+        return 0;
+
+    codepoints[0] = ent->codepoints[0];
+    codepoints[1] = ent->codepoints[1];
+    return codepoints[1] ? 2 : 1;
+}
+
 /* Translate entity to its UTF-8 equivalent, or output the verbatim one
  * if such entity is unknown (or if the translation is disabled). */
 static void
 render_entity(FmtHTML *r, const MD_CHAR *text, MD_SIZE size,
               void (*fn_append)(FmtHTML *, const MD_CHAR *, MD_SIZE))
 {
+    unsigned codepoints[2];
+    int i, n;
+
     if (r->flags & OutputFlagVerbatimEntites)
     {
         render_verbatim(r, text, size);
@@ -216,44 +255,15 @@ render_entity(FmtHTML *r, const MD_CHAR *text, MD_SIZE size,
     }
 
     /* We assume UTF-8 output is what is desired. */
-    if (size > 3 && text[1] == '#')
+    n = decode_entity(text, size, codepoints);
+    if (n == 0)
     {
-        unsigned codepoint = 0;
-
-        if (text[2] == 'x' || text[2] == 'X')
-        {
-            /* Hexadecimal entity (e.g. "&#x1234abcd;")). */
-            MD_SIZE i;
-            for (i = 3; i < size - 1; i++)
-                codepoint = 16 * codepoint + hex_val(text[i]);
-        }
-        else
-        {
-            /* Decimal entity (e.g. "&1234;") */
-            MD_SIZE i;
-            for (i = 2; i < size - 1; i++)
-                codepoint = 10 * codepoint + (text[i] - '0');
-        }
-
-        render_utf8_codepoint(r, codepoint, fn_append);
+        fn_append(r, text, size);
         return;
     }
-    else
-    {
-        /* Named entity (e.g. "&nbsp;"). */
-        const ENTITY *ent;
 
-        ent = entity_lookup(text, size);
-        if (ent != NULL)
-        {
-            render_utf8_codepoint(r, ent->codepoints[0], fn_append);
-            if (ent->codepoints[1])
-                render_utf8_codepoint(r, ent->codepoints[1], fn_append);
-            return;
-        }
-    }
-
-    fn_append(r, text, size);
+    for (i = 0; i < n; i++)
+        render_utf8_codepoint(r, codepoints[i], fn_append);
 }
 
 static char slugMap[256] = {
@@ -397,6 +407,9 @@ render_open_code_block(FmtHTML *r, const MD_BLOCK_CODE_DETAIL *det)
     }
 
     RENDER_VERBATIM(r, ">");
+
+    /* From here on, text_callback() collects the text for onCodeBlock. */
+    r->codeBlockNest++;
 }
 
 static void
@@ -462,12 +475,69 @@ render_open_td_block(FmtHTML *r, const MD_CHAR *cell_type, const MD_BLOCK_TD_DET
     }
 }
 
+/* Match one more codepoint of a URL against "javascript:".
+ * Returns false as soon as the URL is known to have another scheme. */
 static bool
-is_javascript_uri(const MD_CHAR *text, size_t len)
+match_javascript_scheme(unsigned codepoint, size_t *matched)
 {
-    return (
-        len >= strlen("javascript:") &&
-        strncasecmp(text, "javascript:", strlen("javascript:")) == 0);
+    static const char scheme[] = "javascript:";
+
+    /* Browsers drop tabs and line breaks anywhere in a URL, and control
+     * characters and spaces in front of it. */
+    if (codepoint == '\t' || codepoint == '\n' || codepoint == '\r' ||
+        (*matched == 0 && codepoint <= ' '))
+        return true;
+
+    if (ISUPPER(codepoint))
+        codepoint += 'a' - 'A';
+    if (codepoint != (unsigned char)scheme[*matched])
+        return false;
+
+    (*matched)++;
+    return true;
+}
+
+/* Tell whether a browser would treat the attribute as a "javascript:" URL.
+ * Entities are decoded first, whether or not they are in the output. */
+static bool
+is_javascript_uri(const MD_ATTRIBUTE *attr)
+{
+    const size_t scheme_len = strlen("javascript:");
+    size_t matched = 0;
+    int i;
+
+    for (i = 0; attr->substr_offsets[i] < attr->size; i++)
+    {
+        MD_OFFSET off = attr->substr_offsets[i];
+        MD_OFFSET end = attr->substr_offsets[i + 1];
+
+        if (attr->substr_types[i] == MD_TEXT_ENTITY)
+        {
+            unsigned codepoints[2];
+            int k, n = decode_entity(attr->text + off, end - off, codepoints);
+
+            if (n == 0)
+                return false;
+            for (k = 0; k < n; k++)
+            {
+                if (!match_javascript_scheme(codepoints[k], &matched))
+                    return false;
+                if (matched == scheme_len)
+                    return true;
+            }
+            continue;
+        }
+
+        for (; off < end; off++)
+        {
+            if (!match_javascript_scheme((unsigned char)attr->text[off], &matched))
+                return false;
+            if (matched == scheme_len)
+                return true;
+        }
+    }
+
+    return false;
 }
 
 static void
@@ -476,7 +546,7 @@ render_open_a_span(FmtHTML *r, const MD_SPAN_A_DETAIL *det)
     RENDER_VERBATIM(r, "<a href=\"");
     // skip "javascript:" URIs unless explicitly allowed
     if ((r->flags & OutputFlagAllowJSURI) != 0 ||
-        !is_javascript_uri(det->href.text, det->href.size))
+        !is_javascript_uri(&det->href))
     {
         render_attribute(r, &det->href, render_url_escaped);
     }
@@ -760,7 +830,10 @@ text_callback(MD_TEXTTYPE type, const MD_CHAR *text, MD_SIZE size, void *userdat
 
     if (r->codeBlockNest && r->onCodeBlock)
     {
-        WBufAppendBytes(&r->tmpbuf, text, size);
+        if (type == MD_TEXT_NULLCHAR)
+            WBufAppendStr(&r->tmpbuf, "\xef\xbf\xbd"); /* U+FFFD */
+        else
+            WBufAppendBytes(&r->tmpbuf, text, size);
         return 0;
     }
 
