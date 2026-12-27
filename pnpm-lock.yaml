@@ -399,10 +399,6 @@ snapshots:
 					"specifier": "^2.0.1",
 					"version": "2.0.1",
 				},
-				"showdown": {
-					"specifier": "^2.1.0",
-					"version": "2.1.0",
-				},
 				"svgo": {
 					"specifier": "^4.1.0",
 					"version": "4.1.0",
@@ -3676,11 +3672,6 @@ snapshots:
 		"commander@7.2.0": {
 			"integrity": "sha512-QrWXB+ZQSVPmIWIhtEO9H+gwHaMGYiF5ChvoJ+K9ZGHG/sVsa6yiesAD1GC/x46sET00Xlwo1u49RVVVzvcSkw==",
 			"engines": {"node": ">= 10"},
-		},
-
-		"commander@9.5.0": {
-			"integrity": "sha512-KRs7WVDKg86PWiuAqhDrAQnTXZKraVcCc6vFdL14qrZ/DcWwuRo7VoiYXalXO7S5GKpqYiVEwCbgFDfxNHKJBQ==",
-			"engines": {"node": "^12.20.0 || >=14"},
 		},
 
 		"commonmark-spec@0.31.2": {
@@ -7012,14 +7003,6 @@ snapshots:
 				"@shikijs/types": "4.8.2",
 				"@shikijs/vscode-textmate": "10.1.0",
 				"@types/hast": "3.0.5",
-			},
-		},
-
-		"showdown@2.1.0": {
-			"integrity": "sha512-/6NVYu4U819R2pUIk79n67SYgJHWCce0a5xTP979WbNp0FL9MN1I1QK662IDU1b6JzKTvmhgI7T7JYIxBi3kMQ==",
-			"hasBin": true,
-			"dependencies": {
-				"commander": "9.5.0",
 			},
 		},
 

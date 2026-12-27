@@ -10,7 +10,6 @@ import MarkdownIt from 'markdown-it';
 import { parse as markdParse } from 'marked';
 import { micromark } from 'micromark';
 import { Remarkable } from 'remarkable';
-import Showdown from 'showdown';
 
 // `@/` points at the build output here, which may not exist when linting.
 // rslint-disable-next-line import/no-unresolved
@@ -22,9 +21,6 @@ const markdownit = new MarkdownIt('commonmark');
 // markdownit.normalizeLink = url => markdownit_encode(url);
 // disable expensive IDNa links encoding:
 // markdownit.normalizeLinkText = str => str;
-
-/** setup showdown */
-const showdown = new Showdown.Converter();
 
 /** setup commonmark */
 const commonmarkParser = new Parser();
@@ -114,7 +110,6 @@ async function benchmarkFile(benchfile: string) {
     }
   })
     .add('commonmark', () => renderer.render(commonmarkParser.parse(contents)))
-    .add('showdown', () => showdown.makeHtml(contents))
     .add('marked', () => markdParse(contents))
     .add('markdown-it', () => markdownit.render(contents))
     .add('remarkable', () => remarkable.render(contents))

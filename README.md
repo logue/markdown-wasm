@@ -113,7 +113,6 @@ MacBook Pro M5 running on macOS Tahoe 26.4.1, NodeJS v24.15.0
 | [marked](https://github.com/markedjs/marked)              | 18.0.9  |
 | [micromark](https://github.com/micromark/micromark)       | 4.0.2   |
 | [remarkable](https://github.com/jonschlinkert/remarkable) | 2.0.1   |
-| [showdown](https://github.com/showdownjs/showdown)        | 2.1.0   |
 
 ### Average ops/second
 

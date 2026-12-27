@@ -23,7 +23,6 @@
     "marked": "^18.4.4",
     "micromark": "^4.0.3",
     "remarkable": "^2.0.1",
-    "showdown": "^2.1.0",
     "svgo": "^4.1.0",
     "typescript": "^7.1.2"
   },
