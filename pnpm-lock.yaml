@@ -208,8 +208,8 @@ snapshots:
 					"version": "0.2.0",
 				},
 				"@c60/rspress": {
-					"specifier": "^0.3.0",
-					"version": "0.3.0",
+					"specifier": "^0.4.0",
+					"version": "0.4.0",
 				},
 				"@carbon/icons": {
 					"specifier": "^11.94.0",
@@ -340,8 +340,8 @@ snapshots:
 					"version": "19.3.1",
 				},
 				"rimraf": {
-					"specifier": "^6.1.6",
-					"version": "6.1.6",
+					"specifier": "^6.1.7",
+					"version": "6.1.7",
 				},
 				"rstack": {
 					"specifier": "^0.10.3",
@@ -386,12 +386,12 @@ snapshots:
 					"version": "4.1.1",
 				},
 				"markdown-it": {
-					"specifier": "^15.2.1",
-					"version": "15.2.1",
+					"specifier": "^15.2.2",
+					"version": "15.2.2",
 				},
 				"marked": {
-					"specifier": "^18.4.4",
-					"version": "18.4.4",
+					"specifier": "^18.4.5",
+					"version": "18.4.5",
 				},
 				"micromark": {
 					"specifier": "^4.0.3",
@@ -479,8 +479,8 @@ snapshots:
 			},
 		},
 
-		"@c60/rspress@0.3.0": {
-			"integrity": "sha512-3RJidXdZDd2A4vY2WHTVUzZ/FGcdXM4ubRQTdVGMIUscfhv0x7AQYxWV+m10JMlPwW0EQxg8Ypb7vnC2bcdSCQ==",
+		"@c60/rspress@0.4.0": {
+			"integrity": "sha512-5rAmjk2a5UrwlxlGZZTqWzK7jtJC8CM0tp62nM4iM8v1Fx7bY4h2hvzA/P68X0+dVZ2/eKiD99vy6ukcmsdqXQ==",
 			"engines": {"node": ">=22", "pnpm": ">=12.19"},
 			"peerDependencies": {
 				"@rspress/core": {
@@ -1037,6 +1037,10 @@ snapshots:
 
 		"@isaacs/nonrecursive-glob-match@1.1.13": {
 			"integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
+		},
+
+		"@isaacs/nonrecursive-glob-match@1.1.14": {
+			"integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
 		},
 
 		"@jridgewell/sourcemap-codec@1.6.0": {
@@ -4608,12 +4612,12 @@ snapshots:
 			},
 		},
 
-		"glob@15.0.16": {
-			"integrity": "sha512-+3WQYWXYbqfr0veqoOS5ll0bdV6FFGNG+b6uIyhQJvgt4h2z0bhuvwtO3G5TwlmTdNN2whINgJEr2cgqFkSSYw==",
+		"glob@15.0.20": {
+			"integrity": "sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==",
 			"engines": {"node": "20 || >=22"},
 			"dependencies": {
-				"minimatch": "11.0.28",
-				"path-scurry": "4.1.6",
+				"minimatch": "11.0.31",
+				"path-scurry": "4.1.8",
 			},
 		},
 
@@ -5141,8 +5145,8 @@ snapshots:
 			"engines": {"node": ">=16"},
 		},
 
-		"markdown-it@15.2.1": {
-			"integrity": "sha512-PCYTS+RkUhupN3irJZ6xM2abuE0cBdG+Ppyxf+UTOd6t5m4zCS+iBcy2tkOSPmSxcpYRR7VvdIKP1HIf23GbrQ==",
+		"markdown-it@15.2.2": {
+			"integrity": "sha512-pGN/uzpFJntXypDJ9SCeQaeDqppePXLyoXEjLWG1d0M5HEkMWCXyAG41SDoWZN80alIzb7HnbURo4ixRWiV32A==",
 			"hasBin": true,
 			"dependencies": {
 				"argparse": "3.0.5",
@@ -5158,8 +5162,8 @@ snapshots:
 			"integrity": "sha512-xpeSCdM+B+6P3ncfgaB7FoDbtJ30xAe6Z18TGT7AgXJsHqCElCICZovQqdRMm7kHgpTyYv36EupqewoFFSB8vw==",
 		},
 
-		"marked@18.4.4": {
-			"integrity": "sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==",
+		"marked@18.4.5": {
+			"integrity": "sha512-iabnNqolmUQPpe52I8bWvcPRrqf7Ytl5pxF1Yq3X0A1/+qiCQG0Oj4Pj63WwLuryY0E/Uc6hr852m0VfmKfjlA==",
 			"engines": {"node": ">= 20"},
 			"hasBin": true,
 		},
@@ -6038,6 +6042,15 @@ snapshots:
 			},
 		},
 
+		"minimatch@11.0.31": {
+			"integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
+			"engines": {"node": "20 || >=22"},
+			"dependencies": {
+				"@isaacs/nonrecursive-glob-match": "1.1.14",
+				"brace-expansion": "5.1.6",
+			},
+		},
+
 		"minimist@1.2.8": {
 			"integrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
 		},
@@ -6194,8 +6207,8 @@ snapshots:
 			"engines": {"node": ">=8"},
 		},
 
-		"path-scurry@4.1.6": {
-			"integrity": "sha512-s/ShmLvkGuw2IJ86bTLN+/CdttmMGWtmRjpgeaWCgisossA+iAxvIGuwaQvmTjNap7GXDgoN6Dan+X9G7z8I1g==",
+		"path-scurry@4.1.8": {
+			"integrity": "sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==",
 			"engines": {"node": "20 || >=22"},
 		},
 
@@ -6626,12 +6639,12 @@ snapshots:
 			},
 		},
 
-		"rimraf@6.1.6": {
-			"integrity": "sha512-pM3zwgzD1R0teSBwc/fPtyCmfdrU/xz6eS/3zK0obbTmDV1Pg50ep2qnSiXO4On71AMBgsSSrnET5U12OtYdlw==",
+		"rimraf@6.1.7": {
+			"integrity": "sha512-8teZyUZp1sTo/leSqn0t5ok9SxRS7Lxrdsu5J0fwu5jw4kOyzYV1LOAkO+CqmEuwvVxJPBwYsq2FCM3SiehO3w==",
 			"engines": {"node": "20 || >=22"},
 			"hasBin": true,
 			"dependencies": {
-				"glob": "15.0.16",
+				"glob": "15.0.20",
 				"package-json-from-dist": "1.0.1",
 			},
 		},
